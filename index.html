@@ -952,7 +952,7 @@ body {
 }
 
 .mini-step-dot {
-  width: 16px;
+  width: 11px;
   height: 5px;
   border-radius: 3px;
   background: var(--slate-200);
@@ -962,6 +962,7 @@ body {
 .mini-step-dot.doing { background: var(--primary); }
 .mini-step-dot.delayed { background: var(--crimson); }
 .mini-step-dot.blocked { background: var(--amber); }
+.mini-step-dot.exempt { background: #0d9488; }
 
 /* BADGES */
 .badge {
@@ -1261,9 +1262,9 @@ body {
 /* 8-STEP PIPELINE BAR */
 .pipeline-bar {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
-  padding: 12px 24px;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  padding: 12px 20px;
   background: #ffffff;
   border-bottom: 1px solid var(--slate-200);
   overflow-x: auto;
@@ -1306,6 +1307,11 @@ body {
   background: var(--amber-soft);
   border-color: #fde68a;
   color: #92400e;
+}
+.pipe-step.exempt {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+  color: #115e59;
 }
 
 .pipe-num {
@@ -1413,6 +1419,7 @@ body {
 .step-circle.doing { background: var(--primary); color: #ffffff; }
 .step-circle.delayed { background: var(--crimson); color: #ffffff; }
 .step-circle.blocked { background: var(--amber); color: #ffffff; }
+.step-circle.exempt { background: #0d9488; color: #ffffff; }
 
 .step-fields {
   display: grid;
@@ -1709,7 +1716,7 @@ body {
   .step-field.span-4 { grid-column: span 2; }
   .form-grid { grid-template-columns: 1fr; }
   .form-group.span-2 { grid-column: span 1; }
-  .pipeline-bar { grid-template-columns: repeat(4, 1fr); }
+  .pipeline-bar { grid-template-columns: repeat(5, 1fr); }
 }
 
 
@@ -1811,438 +1818,430 @@ body {
 
   
 /* =========================================================================
-   3D EXECUTIVE UI ENHANCEMENT LAYER
+   UI/UX PRO MAX — EXECUTIVE MUNICIPAL DESIGN SYSTEM
+   Semantic tokens, Bento hierarchy, WCAG AA contrast, zero layout-shift hover,
+   SVG icon badges, refined glass header, reduced-motion & 375px-1440px safe.
    ========================================================================= */
-body {
-  background:
-    radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.10) 0%, transparent 40%),
-    linear-gradient(180deg, #e7eef8 0%, #f1f5fb 55%, #e6edf7 100%);
-  background-attachment: fixed;
+:root {
+  --surface-canvas: #f4f7fb;
+  --surface-card: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-muted: #f1f5f9;
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --ring-focus: rgba(29, 78, 216, 0.35);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -8px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 14px 28px -10px rgba(29, 78, 216, 0.14);
+  --shadow-drawer: -12px 0 40px rgba(11, 30, 51, 0.22);
+  --ease-pro: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 3D Sculpted Sidebar */
-.sidebar {
+body {
   background:
-    radial-gradient(circle at 20% 8%, rgba(59, 130, 246, 0.24) 0%, transparent 45%),
-    linear-gradient(180deg, #09192c 0%, #0f2942 52%, #0a1d31 100%);
-  box-shadow:
-    6px 0 24px rgba(9, 25, 44, 0.28),
-    inset -1px 0 0 rgba(255, 255, 255, 0.08);
+    radial-gradient(900px 420px at 14% -6%, rgba(37, 99, 235, 0.07) 0%, transparent 60%),
+    radial-gradient(700px 360px at 92% 4%, rgba(14, 165, 233, 0.06) 0%, transparent 55%),
+    var(--surface-canvas);
+  color: var(--slate-800);
+}
+
+h1, h2, h3, .page-title, .card-title, .drawer-title {
+  text-wrap: balance;
+}
+
+/* Visible keyboard focus states (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Refined Authoritative Sidebar */
+.sidebar {
+  background: linear-gradient(180deg, #0a192f 0%, #0f2544 55%, #0b1c34 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 4px 0 24px rgba(10, 25, 47, 0.16);
+}
+
+.sidebar-brand {
+  padding: 20px 18px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .brand-emblem {
   border-radius: 50%;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.45),
-    0 0 0 2px rgba(250, 204, 21, 0.35),
-    inset 0 2px 3px rgba(255, 255, 255, 0.35);
-  transition: transform 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(250, 204, 21, 0.32);
 }
 
-.brand-emblem:hover {
-  transform: perspective(300px) rotateY(12deg) scale(1.06);
+.nav-group-label {
+  color: #64748b;
+  letter-spacing: 0.09em;
 }
 
 .nav-item {
-  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #cbd5e1;
+  transition: background 0.18s var(--ease-pro), color 0.18s var(--ease-pro), box-shadow 0.18s var(--ease-pro);
 }
 
 .nav-item:hover {
-  transform: translateX(3px);
-  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
 }
 
 .nav-item.active {
-  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow:
-    0 4px 0 #1e3a8a,
-    0 8px 16px rgba(15, 23, 42, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.92) 0%, rgba(29, 78, 216, 0.96) 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .role-card {
-  background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%);
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 11px 12px;
 }
 
-/* 3D Glassy Topbar */
+/* Frosted Glass Sticky Topbar */
 .topbar {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.92) 100%);
-  backdrop-filter: blur(10px);
-  box-shadow:
-    0 6px 20px -8px rgba(15, 23, 42, 0.14),
-    inset 0 -1px 0 rgba(203, 213, 225, 0.7);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.page-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--slate-900);
 }
 
 .search-box input {
-  background: #f1f5f9;
-  box-shadow:
-    inset 0 2px 4px rgba(15, 23, 42, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.9);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
-/* 3D Tactile Push Buttons */
+.search-box input:focus {
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring-focus);
+}
+
+/* Crisp Tactile Buttons (No Layout Shift on Hover) */
 .btn {
-  position: relative;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  border-radius: 10px;
+  font-weight: 600;
+  min-height: 38px;
+  transition: background 0.18s var(--ease-pro), border-color 0.18s var(--ease-pro), box-shadow 0.18s var(--ease-pro), color 0.18s var(--ease-pro);
+}
+
+.btn-sm {
+  min-height: 32px;
+  border-radius: 8px;
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
   border: 1px solid #1e40af;
-  box-shadow:
-    0 4px 0 #1e3a8a,
-    0 8px 16px -4px rgba(29, 78, 216, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
-  transform: translateY(-1.5px);
-  box-shadow:
-    0 5.5px 0 #1e3a8a,
-    0 12px 20px -4px rgba(29, 78, 216, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.btn-primary:active {
-  transform: translateY(2.5px);
-  box-shadow:
-    0 1.5px 0 #1e3a8a,
-    0 3px 6px rgba(29, 78, 216, 0.3);
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+  box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-success {
-  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-  border: 1px solid #047857;
-  box-shadow:
-    0 4px 0 #065f46,
-    0 8px 16px -4px rgba(5, 150, 105, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  border: 1px solid #065f46;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .btn-success:hover {
-  transform: translateY(-1.5px);
-  box-shadow:
-    0 5.5px 0 #065f46,
-    0 10px 18px -4px rgba(5, 150, 105, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.btn-success:active {
-  transform: translateY(2.5px);
-  box-shadow: 0 1.5px 0 #065f46;
+  background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+  box-shadow: 0 6px 16px -4px rgba(5, 150, 105, 0.38);
 }
 
 .btn-outline {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-  border: 1px solid #cbd5e1;
-  box-shadow:
-    0 3px 0 #cbd5e1,
-    0 5px 10px -4px rgba(15, 23, 42, 0.14),
-    inset 0 1px 0 #ffffff;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .btn-outline:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 4px 0 #94a3b8,
-    0 7px 14px -4px rgba(15, 23, 42, 0.18),
-    inset 0 1px 0 #ffffff;
-}
-
-.btn-outline:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #cbd5e1;
+  background: var(--surface-subtle);
+  border-color: #94a3b8;
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.12);
 }
 
 .sync-pill {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-  box-shadow:
-    0 3px 0 #cbd5e1,
-    0 6px 12px -4px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 #ffffff;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .sync-pill.synced {
-  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-  box-shadow:
-    0 3px 0 #6ee7b7,
-    0 6px 12px -4px rgba(5, 150, 105, 0.22),
-    inset 0 1px 0 #ffffff;
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
 }
 
-.sync-pill:hover {
-  transform: translateY(-1px);
+.sync-pill.error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
 }
 
-/* 3D Elevated Cards & KPI Tiles */
+/* Bento Executive Cards */
 .card {
-  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
-  border: 1px solid rgba(203, 213, 225, 0.85);
-  border-bottom: 3px solid #d4dfee;
-  border-radius: 15px;
-  box-shadow:
-    0 12px 26px -10px rgba(15, 41, 66, 0.14),
-    0 4px 8px -4px rgba(15, 41, 66, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 22px;
 }
 
+.card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--slate-900);
+}
+
+/* Executive KPI Cards with SVG Icon Medallions */
 .kpi-card {
-  background: linear-gradient(165deg, #ffffff 0%, #f8fbff 100%);
-  border: 1px solid rgba(203, 213, 225, 0.9);
-  border-bottom: 4px solid #cfdced;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
   border-radius: 16px;
-  box-shadow:
-    0 14px 28px -10px rgba(15, 41, 66, 0.16),
-    0 4px 10px -4px rgba(15, 41, 66, 0.08),
-    inset 0 1px 0 #ffffff;
-  transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-  will-change: transform;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s var(--ease-pro), box-shadow 0.2s var(--ease-pro);
 }
 
 .kpi-card::before {
-  height: 5px;
-  background: linear-gradient(90deg, #3b82f6, #1d4ed8, #60a5fa);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
 }
 
-.kpi-card.kpi-emerald::before {
-  background: linear-gradient(90deg, #10b981, #059669, #34d399);
-  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
-}
-
-.kpi-card.kpi-amber::before {
-  background: linear-gradient(90deg, #f59e0b, #d97706, #fbbf24);
-  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
-}
-
-.kpi-card.kpi-crimson::before {
-  background: linear-gradient(90deg, #ef4444, #dc2626, #f87171);
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
-}
+.kpi-card.kpi-emerald::before { background: linear-gradient(90deg, #059669, #34d399); }
+.kpi-card.kpi-amber::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.kpi-card.kpi-crimson::before { background: linear-gradient(90deg, #dc2626, #f87171); }
 
 .kpi-card:hover {
-  box-shadow:
-    0 22px 38px -10px rgba(15, 41, 66, 0.22),
-    0 8px 16px -6px rgba(15, 41, 66, 0.12),
-    inset 0 1px 0 #ffffff;
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.kpi-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpi-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #dbeafe;
+}
+
+.kpi-icon-badge svg {
+  width: 19px;
+  height: 19px;
+}
+
+.kpi-icon-badge.icon-emerald { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+.kpi-icon-badge.icon-amber { background: #fffbeb; color: #d97706; border-color: #fde68a; }
+.kpi-icon-badge.icon-crimson { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--slate-500);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .kpi-value {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(15, 23, 42, 0.08);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--slate-900);
+  margin: 8px 0 6px;
 }
 
-/* 3D Cylindrical Progress & Bar Charts */
+/* Stacked Proportional Allocation Bar inside 2027 Budget Balance Card */
+.alloc-meter-wrap {
+  margin: 0 0 14px;
+}
+.alloc-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate-600);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.alloc-meter-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  display: flex;
+}
+.alloc-meter-seg-alloc {
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+  height: 100%;
+  transition: width 0.35s var(--ease-pro);
+}
+.alloc-meter-seg-unalloc {
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+  height: 100%;
+  transition: width 0.35s var(--ease-pro);
+}
+
+/* Refined Charts & Progress Bars */
 .bar-track,
 .progress-bar,
 .kpi-bar,
 .stage-dist-bar {
-  background: linear-gradient(180deg, #dbe4f0 0%, #edf2f8 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(15, 23, 42, 0.15),
-    0 1px 0 rgba(255, 255, 255, 0.9);
+  background: #e9eff7;
+  border-radius: 999px;
 }
 
-.bar-track {
-  height: 16px;
-}
+.bar-track { height: 12px; }
 
 .bar-plan-bg {
-  background: linear-gradient(180deg, #e0edff 0%, #c7ddfb 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.bar-actual-fill,
-.progress-fill,
-.kpi-bar-fill,
-.stage-dist-fill {
-  position: relative;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(0, 0, 0, 0.16) 100%);
-  box-shadow:
-    0 2px 6px rgba(29, 78, 216, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: #dbeafe;
+  border-radius: 999px;
 }
 
 .bar-actual-fill {
-  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 50%, #1e40af 100%);
+  background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+  border-radius: 999px;
 }
 .bar-actual-fill.good,
 .progress-fill.emerald {
-  background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #047857 100%);
-  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%);
 }
 .bar-actual-fill.warn,
 .progress-fill.amber {
-  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 50%, #b45309 100%);
-  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
 }
 .bar-actual-fill.low,
 .progress-fill.crimson {
-  background: linear-gradient(180deg, #f87171 0%, #ef4444 50%, #b91c1c 100%);
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
 }
 
 .bar-row {
-  border: 1px solid transparent;
-  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  border-radius: 10px;
+  padding: 8px 10px;
+  transition: background 0.16s ease;
 }
 
 .bar-row:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
-  border-color: #dbeafe;
-  transform: translateX(4px);
-  box-shadow: 0 6px 14px -6px rgba(29, 78, 216, 0.18);
+  background: #f8fafc;
 }
 
-/* 3D Extruded Donut Chart */
+/* Razor-Sharp Clean Donut Chart */
 .donut-svg-box {
-  width: 196px;
-  height: 196px;
+  width: 184px;
+  height: 184px;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 520px;
 }
 
 .donut-svg-box svg {
-  width: 192px;
-  height: 192px;
-  transform: rotateX(24deg);
-  filter:
-    drop-shadow(0 5px 0 rgba(15, 41, 66, 0.18))
-    drop-shadow(0 14px 16px rgba(15, 41, 66, 0.20));
-  transition: transform 0.3s ease;
-}
-
-.donut-svg-box:hover svg {
-  transform: rotateX(12deg) scale(1.04);
-}
-
-.donut-center {
-  width: 96px;
-  height: 96px;
-  margin: auto;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #edf3fa 100%);
-  box-shadow:
-    0 8px 16px rgba(15, 41, 66, 0.14),
-    inset 0 2px 3px #ffffff,
-    inset 0 -3px 6px rgba(148, 163, 184, 0.25);
+  width: 184px;
+  height: 184px;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.08));
 }
 
 .donut-legend-item {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-  border: 1px solid #e2e8f0;
-  border-bottom: 2px solid #cbd5e1;
-  box-shadow: 0 3px 6px -3px rgba(15, 23, 42, 0.08);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 9px 11px;
 }
 
-/* 3D Project Cards, Alerts, Directives & Pipeline Steps */
+/* Refined Project Cards, Table & Pipeline Steps */
 .project-card {
-  background: linear-gradient(165deg, #ffffff 0%, #f8fbff 100%);
-  border: 1px solid #d5e0ee;
-  border-bottom: 4px solid #c5d4e8;
-  border-radius: 15px;
-  box-shadow:
-    0 12px 24px -10px rgba(15, 41, 66, 0.15),
-    inset 0 1px 0 #ffffff;
-  transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s var(--ease-pro), box-shadow 0.2s var(--ease-pro);
 }
 
 .project-card:hover {
-  border-color: #60a5fa;
-  border-bottom-color: #2563eb;
-  box-shadow:
-    0 20px 36px -10px rgba(29, 78, 216, 0.22),
-    0 6px 12px -4px rgba(15, 41, 66, 0.10);
+  border-color: rgba(37, 99, 235, 0.38);
+  box-shadow: var(--shadow-card-hover);
+  transform: none;
 }
 
-.project-card-metrics {
-  background: linear-gradient(180deg, #eef4fc 0%, #f8fbff 100%);
-  box-shadow: inset 0 2px 5px rgba(15, 41, 66, 0.07), 0 1px 0 #ffffff;
+.data-table th {
+  background: #f8fafc;
+  color: var(--slate-500);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 12px 14px;
 }
 
-.alert-item,
-.directive-card,
-.step-card {
-  border-bottom-width: 3px;
-  box-shadow:
-    0 6px 14px -6px rgba(15, 41, 66, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+.data-table td {
+  padding: 14px;
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.alert-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 20px -8px rgba(15, 41, 66, 0.18);
-}
-
-.stage-num {
-  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-  box-shadow: 0 2px 0 #bfdbfe, inset 0 1px 0 #ffffff;
+.data-table tbody tr:hover {
+  background: #f8fbff;
 }
 
 .pipe-step {
-  border-bottom: 3px solid #cbd5e1;
-  box-shadow: 0 4px 8px -4px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-subtle);
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 
 .pipe-step:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 14px -5px rgba(29, 78, 216, 0.24);
+  border-color: var(--primary);
+  box-shadow: 0 4px 10px -4px rgba(29, 78, 216, 0.22);
 }
 
-.pipe-step.done {
-  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-  border-bottom-color: #34d399;
-}
-
-.pipe-step.doing {
-  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-  border-bottom-color: #2563eb;
-}
-
-.pipe-step.delayed {
-  background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
-  border-bottom-color: #ef4444;
-}
-
-.pipe-step.blocked {
-  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
-  border-bottom-color: #f59e0b;
-}
-
-.badge {
-  box-shadow: 0 2px 4px -2px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.mini-step-dot {
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.15);
-}
-
-/* 3D Modals & Drawer */
 .detail-drawer {
-  box-shadow: -16px 0 48px rgba(9, 25, 44, 0.30);
+  box-shadow: var(--shadow-drawer);
 }
 
 .modal-dialog {
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-bottom: 4px solid #cbd5e1;
-  box-shadow: 0 28px 60px -12px rgba(9, 25, 44, 0.36);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 24px 60px -12px rgba(11, 30, 51, 0.28);
 }
 
-.pill.active {
-  background: linear-gradient(180deg, #1e3a5f 0%, #0f2942 100%);
-  box-shadow: 0 3px 0 #09192c, 0 6px 12px -4px rgba(15, 41, 66, 0.35);
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {
@@ -2253,10 +2252,742 @@ body {
   }
 }
 
+
+/* =========================================================================
+   3D EXECUTIVE DEPTH + RAISED 3D ICONS + INTERACTIVE 3D DONUT POP-OUT
+   ========================================================================= */
+body {
+  background:
+    radial-gradient(960px 460px at 14% -4%, rgba(37, 99, 235, 0.11) 0%, transparent 58%),
+    radial-gradient(760px 380px at 90% 6%, rgba(14, 165, 233, 0.09) 0%, transparent 55%),
+    linear-gradient(180deg, #e7eef8 0%, #f1f5fb 55%, #e6edf7 100%);
+  background-attachment: fixed;
+}
+
+/* 3D Sculpted Cards & KPI Tiles */
+.card {
+  background: linear-gradient(180deg, #ffffff 0%, #fafdff 100%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-bottom: 3.5px solid #cfdced;
+  border-radius: 16px;
+  box-shadow:
+    0 12px 28px -10px rgba(15, 41, 66, 0.14),
+    0 4px 10px -4px rgba(15, 41, 66, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.kpi-card {
+  background: linear-gradient(165deg, #ffffff 0%, #f7fbff 100%);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-bottom: 4px solid #c9d8eb;
+  border-radius: 16px;
+  box-shadow:
+    0 14px 28px -10px rgba(15, 41, 66, 0.16),
+    0 5px 12px -4px rgba(15, 41, 66, 0.09),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.22s var(--ease-pro), box-shadow 0.22s var(--ease-pro), border-color 0.2s ease;
+}
+
+.kpi-card::before {
+  height: 5px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  border-bottom-color: #93c5fd;
+  box-shadow:
+    0 22px 38px -10px rgba(15, 41, 66, 0.22),
+    0 8px 16px -6px rgba(29, 78, 216, 0.14),
+    inset 0 1px 0 #ffffff;
+}
+
+/* 3D Raised / Embossed Icon Medallions (KPI, Sidebar, Stage Badges) */
+.kpi-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1e40af 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 4px 0 #1e3a8a,
+    0 10px 18px -4px rgba(37, 99, 235, 0.48),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s var(--ease-pro), box-shadow 0.2s var(--ease-pro);
+}
+
+.kpi-icon-badge svg {
+  width: 21px;
+  height: 21px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+}
+
+.kpi-card:hover .kpi-icon-badge {
+  transform: translateY(-2px) scale(1.07);
+}
+
+.kpi-icon-badge.icon-emerald {
+  background: linear-gradient(145deg, #34d399 0%, #10b981 55%, #047857 100%);
+  box-shadow:
+    0 4px 0 #065f46,
+    0 10px 18px -4px rgba(5, 150, 105, 0.48),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.kpi-icon-badge.icon-amber {
+  background: linear-gradient(145deg, #fcd34d 0%, #f59e0b 55%, #b45309 100%);
+  box-shadow:
+    0 4px 0 #92400e,
+    0 10px 18px -4px rgba(217, 119, 6, 0.48),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.kpi-icon-badge.icon-crimson {
+  background: linear-gradient(145deg, #f87171 0%, #ef4444 55%, #b91c1c 100%);
+  box-shadow:
+    0 4px 0 #991b1b,
+    0 10px 18px -4px rgba(220, 38, 38, 0.48),
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* Raised 3D icons in sidebar nav */
+.nav-item svg {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  opacity: 1;
+  transition: transform 0.18s var(--ease-pro), box-shadow 0.18s var(--ease-pro);
+}
+
+.nav-item:hover svg {
+  transform: translateY(-1.5px) scale(1.06);
+  background: linear-gradient(145deg, rgba(96, 165, 250, 0.34) 0%, rgba(37, 99, 235, 0.22) 100%);
+}
+
+.nav-item.active {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow:
+    0 4px 0 #1e3a8a,
+    0 10px 18px -4px rgba(15, 23, 42, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.nav-item.active svg {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.12) 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.brand-emblem {
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.48),
+    0 0 0 2.5px rgba(250, 204, 21, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s var(--ease-pro);
+}
+
+.brand-emblem:hover {
+  transform: scale(1.08) translateY(-1px);
+}
+
+/* Raised 3D Stage Number Badges (B1-B10) */
+.stage-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #60a5fa 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow:
+    0 3px 0 #1e3a8a,
+    0 5px 10px -3px rgba(37, 99, 235, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* 3D Tactile Buttons */
+.btn-primary {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow:
+    0 4px 0 #1e3a8a,
+    0 8px 16px -4px rgba(29, 78, 216, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 5.5px 0 #1e3a8a,
+    0 12px 22px -4px rgba(29, 78, 216, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(2.5px);
+  box-shadow: 0 1.5px 0 #1e3a8a;
+}
+
+.btn-outline {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  box-shadow:
+    0 3px 0 #cbd5e1,
+    0 5px 10px -4px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 #ffffff;
+}
+
+.btn-outline:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #94a3b8, 0 8px 14px -4px rgba(15, 23, 42, 0.18);
+}
+
+.btn-outline:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #cbd5e1;
+}
+
+.sync-pill {
+  box-shadow:
+    0 3px 0 #cbd5e1,
+    0 6px 12px -4px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 #ffffff;
+}
+
+.sync-pill.synced {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  box-shadow:
+    0 3px 0 #6ee7b7,
+    0 6px 14px -4px rgba(5, 150, 105, 0.28),
+    inset 0 1px 0 #ffffff;
+}
+
+/* 3D Cylindrical Progress & Bar Charts */
+.bar-track,
+.progress-bar,
+.kpi-bar,
+.stage-dist-bar,
+.alloc-meter-track {
+  background: linear-gradient(180deg, #d8e2f0 0%, #edf2f8 100%);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.16), 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.bar-track { height: 15px; }
+
+.bar-actual-fill,
+.progress-fill,
+.kpi-bar-fill,
+.stage-dist-fill,
+.alloc-meter-seg-alloc,
+.alloc-meter-seg-unalloc {
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3), inset 0 2px 2px rgba(255, 255, 255, 0.45), inset 0 -2px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* 3D Budget Stat & Project Cards & Pipeline Steps */
+.budget-stat {
+  border-bottom: 3px solid #cbd9ec;
+  box-shadow: 0 6px 14px -6px rgba(15, 41, 66, 0.12), inset 0 1px 0 #ffffff;
+}
+
+.project-card {
+  border-bottom: 4px solid #c7d6ea;
+  box-shadow: 0 12px 24px -10px rgba(15, 41, 66, 0.15), inset 0 1px 0 #ffffff;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-bottom-color: #2563eb;
+  box-shadow: 0 20px 34px -10px rgba(29, 78, 216, 0.24);
+}
+
+.pipe-step {
+  border-bottom: 3px solid #cbd5e1;
+  box-shadow: 0 4px 8px -4px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.pipe-step:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================================================================
+   3D EXTRUDED INTERACTIVE DONUT CHART (POPS OUT ON STATUS HOVER!)
+   ========================================================================= */
+.donut-3d-stage {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 620px;
+}
+
+.donut-3d-svg {
+  width: 210px;
+  height: 210px;
+  overflow: visible;
+  transform: rotateX(26deg);
+  transition: transform 0.35s var(--ease-pro);
+  filter: drop-shadow(0 18px 18px rgba(15, 41, 66, 0.22));
+}
+
+.donut-3d-stage:hover .donut-3d-svg,
+.donut-3d-stage.has-active .donut-3d-svg {
+  transform: rotateX(16deg) scale(1.03);
+}
+
+.donut-slice-g {
+  cursor: pointer;
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  transition: transform 0.26s var(--ease-pro), opacity 0.22s ease, filter 0.25s ease;
+}
+
+.donut-seg,
+.donut-seg-base {
+  transition: stroke-width 0.24s var(--ease-pro);
+}
+
+.donut-3d-stage.has-active .donut-slice-g:not(.is-active) {
+  opacity: 0.32;
+}
+
+.donut-slice-g.is-active {
+  transform: translateY(-5px) scale(1.06);
+  filter: drop-shadow(0 10px 14px rgba(15, 41, 66, 0.34)) brightness(1.06);
+}
+
+.donut-slice-g.is-active .donut-seg,
+.donut-slice-g.is-active .donut-seg-base {
+  stroke-width: 30px !important;
+}
+
+.donut-3d-center {
+  position: absolute;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ffffff 0%, #eef4fc 75%, #dce7f7 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 22px rgba(15, 41, 66, 0.18),
+    0 3px 0 #cbd9ec,
+    inset 0 2px 4px #ffffff,
+    inset 0 -4px 8px rgba(148, 163, 184, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  pointer-events: none;
+  transition: transform 0.25s var(--ease-pro), box-shadow 0.25s var(--ease-pro);
+}
+
+.donut-3d-stage.has-active .donut-3d-center {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow:
+    0 16px 28px rgba(15, 41, 66, 0.24),
+    0 4px 0 #93c5fd,
+    inset 0 2px 4px #ffffff;
+}
+
+.donut-center-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--slate-900);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-center-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--slate-500);
+  margin-top: 3px;
+  line-height: 1.2;
+}
+
+.donut-legend-item {
+  cursor: pointer;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fc 100%);
+  border: 1.5px solid #dce6f3;
+  border-bottom: 3px solid #cbd9ec;
+  border-radius: 11px;
+  padding: 9px 12px;
+  transition: transform 0.2s var(--ease-pro), box-shadow 0.2s var(--ease-pro), border-color 0.2s ease, background 0.2s ease;
+}
+
+.donut-legend-item .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.donut-legend-item:hover,
+.donut-legend-item.is-active {
+  transform: translateY(-3px) scale(1.02);
+  background: #ffffff;
+  border-color: var(--seg-color, var(--primary));
+  border-bottom-color: var(--seg-color, var(--primary));
+  box-shadow: 0 12px 22px -8px rgba(15, 41, 66, 0.22);
+}
+
+/* =========================================================================
+   MOBILE & TABLET RESPONSIVE FIXES (ZERO OVERFLOW, CRISP LAYOUT)
+   ========================================================================= */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 25, 44, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 35;
+}
+.sidebar-backdrop[hidden] {
+  display: none !important;
+}
+
+.sidebar-close-btn {
+  display: none;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Prevent topbar title from ever getting squished vertically on medium screens */
+.topbar {
+  flex-wrap: wrap;
+}
+.topbar-left {
+  min-width: 240px;
+  flex: 1 1 auto;
+}
+.topbar-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1240px) {
+  .topbar {
+    padding: 12px 20px;
+    gap: 10px 14px;
+  }
+  .topbar-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .search-box {
+    flex: 1 1 200px;
+    width: auto;
+    min-width: 180px;
+  }
+}
+
+/* Collapse sidebar into slide-out drawer on tablets & phones (<= 1024px) */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: min(290px, 84vw);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+  .main-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .kpi-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-grid,
+  .dashboard-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* Phone screens (<= 640px) */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .topbar-left {
+    min-width: 0;
+    width: 100%;
+    gap: 10px;
+  }
+  .page-title {
+    font-size: 15.5px;
+    line-height: 1.25;
+  }
+  .page-subtitle {
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+  .topbar-right {
+    width: 100%;
+    gap: 8px;
+  }
+  .sync-pill {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    flex: 0 0 auto;
+  }
+  #btnAddProject {
+    padding: 7px 12px;
+    font-size: 12px;
+    margin-left: auto;
+  }
+  .search-box {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .content-area {
+    padding: 12px 12px 28px;
+  }
+  .card {
+    padding: 14px;
+    border-radius: 13px;
+  }
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpi-grid,
+  .kpi-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    padding: 14px 15px;
+  }
+  .kpi-value {
+    font-size: 22px;
+  }
+  .project-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .filter-bar {
+    padding: 12px;
+  }
+  .filter-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .filter-controls .input-select {
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .view-toggle {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .donut-legend {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .bar-row-top {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bar-row-name {
+    white-space: normal;
+  }
+  .alert-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Drawer & Modals on phone */
+  .detail-drawer {
+    width: 100vw;
+  }
+  .drawer-header {
+    padding: 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .drawer-title {
+    font-size: 15.5px;
+  }
+  .drawer-header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .pipeline-bar {
+    padding: 10px 12px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .pipe-step {
+    padding: 5px 3px;
+  }
+  .pipe-label {
+    font-size: 9.5px;
+  }
+  .drawer-tabs {
+    padding: 0 10px;
+  }
+  .drawer-tab {
+    padding: 10px 10px;
+    font-size: 12px;
+  }
+  .drawer-body {
+    padding: 12px 12px 28px;
+  }
+  .construction-slider-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .step-fields {
+    grid-template-columns: 1fr;
+  }
+  .step-field.span-2,
+  .step-field.span-4 {
+    grid-column: span 1;
+  }
+  .modal-dialog {
+    width: 100%;
+    max-height: 94vh;
+  }
+  .modal-header,
+  .modal-form {
+    padding: 14px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .form-group.span-2 {
+    grid-column: span 1;
+  }
+  .share-link-box {
+    flex-direction: column;
+  }
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+  }
+  .toast {
+    width: 100%;
+    font-size: 12.5px;
+  }
+}
+
+/* Disable hover 3D tilt jitter on touch devices */
+@media (hover: none) {
+  .kpi-card:hover,
+  .project-card:hover {
+    transform: none !important;
+  }
+}
+
+  
+/* 2027 BUDGET BALANCE STRIP (LUẬT NSNN 59/2026/QH16) */
+.budget-balance-card {
+  margin-bottom: 18px;
+}
+.budget-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.budget-stat {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4fc 100%);
+  border: 1px solid #d5e1f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.budget-stat.stat-highlight {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #93c5fd;
+}
+.budget-stat.stat-warn {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #fcd34d;
+}
+.budget-stat.stat-danger {
+  background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+  border-color: #fca5a5;
+}
+.budget-stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--slate-600);
+}
+.budget-stat-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.budget-stat-sub {
+  font-size: 11px;
+  color: var(--slate-500);
+  margin-top: 2px;
+}
+@media (max-width: 1024px) {
+  .budget-strip-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .budget-strip-grid { grid-template-columns: 1fr 1fr; }
+}
+
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
@@ -2340,6 +3071,7 @@ body {
           <div class="brand-title">UBND PHƯỜNG QUY NHƠN ĐÔNG</div>
           <div class="brand-sub">Quản lý Đầu tư công & XDCB</div>
         </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Đóng menu">✕</button>
       </div>
 
       <nav class="sidebar-nav" aria-label="Điều hướng chính">
@@ -2394,8 +3126,8 @@ body {
           </select>
           <div class="role-hint" id="roleHint">Toàn quyền điều hành, bút phê chỉ đạo & duyệt dự án.</div>
         </div>
-        <button class="btn-reset-demo" id="btnResetDemo" title="Xóa trống toàn bộ danh sách dự án hiện tại">
-          Xóa toàn bộ danh sách dự án
+        <button class="btn-reset-demo" id="btnResetDemo" title="Khôi phục đúng danh mục 2_Danh_muc_2027 (5 mục / 29 tỷ)">
+          Khôi phục danh mục chuẩn 2027
         </button>
       </div>
     </aside>
@@ -2433,6 +3165,7 @@ body {
         <!-- VIEW 1: DASHBOARD -->
         <section class="view-section active" id="view-dashboard">
           <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="card budget-balance-card" id="budgetBalanceCard"></div>
 
           <div class="dashboard-grid">
             <div class="card chart-card">
@@ -2475,8 +3208,8 @@ body {
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">Phân bổ theo 8 bước quy trình Đầu tư công</h2>
-                  <p class="card-desc">Từ Phê duyệt dự án đầu tư đến Quyết toán hoàn thành</p>
+                  <h2 class="card-title">Phân bổ theo 10 bước quy trình Đầu tư công</h2>
+                  <p class="card-desc">Chuẩn hóa theo Luật Đầu tư công & Luật NSNN số 59/2026/QH16 (áp dụng từ 01/01/2027)</p>
                 </div>
               </div>
               <div id="stageDistribution" class="stage-distribution"></div>
@@ -2495,6 +3228,20 @@ body {
                 <option value="vuong_mac">Có vướng mắc</option>
                 <option value="hoan_thanh">Đã hoàn thành</option>
               </select>
+              <select id="filterSource" class="input-select">
+                <option value="all">Tất cả nguồn vốn 2027</option>
+                <option value="Nguồn vốn cấp quyền sử dụng đất">Nguồn cấp quyền SDĐ</option>
+                <option value="Nguồn vốn đầu tư tập trung">Nguồn đầu tư tập trung</option>
+                <option value="Ngân sách tỉnh hỗ trợ mục tiêu">NS tỉnh hỗ trợ mục tiêu</option>
+                <option value="Nguồn tăng thu ngân sách phường">Tăng thu NS phường</option>
+              </select>
+              <select id="filterType" class="input-select">
+                <option value="all">Tất cả nhóm dự án</option>
+                <option value="Chuyển tiếp (KC 2026 → HT 2027)">Chuyển tiếp (KC 2026 → HT 2027)</option>
+                <option value="Khởi công mới năm 2027">Khởi công mới năm 2027</option>
+                <option value="Thanh toán công trình quyết toán">Thanh toán công trình quyết toán</option>
+                <option value="Bổ sung từ nguồn chưa phân bổ">Bổ sung từ nguồn chưa phân bổ</option>
+              </select>
               <select id="filterSector" class="input-select">
                 <option value="all">Tất cả lĩnh vực</option>
                 <option value="Giao thông - Hạ tầng">Giao thông - Hạ tầng</option>
@@ -2505,15 +3252,17 @@ body {
                 <option value="Hành chính công">Hành chính công</option>
               </select>
               <select id="filterStep" class="input-select">
-                <option value="all">Tất cả bước (1–8)</option>
-                <option value="1">Bước 1: Phê duyệt dự án</option>
-                <option value="2">Bước 2: TKBVTC & Dự toán</option>
-                <option value="3">Bước 3: Đấu thầu & Hợp đồng</option>
-                <option value="4">Bước 4: GPMB & Bàn giao MB</option>
-                <option value="5">Bước 5: Khởi công & Thi công</option>
-                <option value="6">Bước 6: Nghiệm thu & Thanh toán</option>
-                <option value="7">Bước 7: Nghiệm thu đưa vào SD</option>
-                <option value="8">Bước 8: Quyết toán hoàn thành</option>
+                <option value="all">Tất cả bước (1–10)</option>
+                <option value="1">B1: Giao nhiệm vụ & Chuẩn bị hồ sơ</option>
+                <option value="2">B2: Thẩm định nguồn vốn & Cân đối vốn</option>
+                <option value="3">B3: Quyết định / Phê duyệt chủ trương ĐT</option>
+                <option value="4">B4: Lập, thẩm định & Phê duyệt Dự án ĐT</option>
+                <option value="5">B5: Thiết kế BVTC - Dự toán</option>
+                <option value="6">B6: KHLCNT, Đấu thầu & Ký hợp đồng</option>
+                <option value="7">B7: Tạm ứng, GPMB & Khởi công XD</option>
+                <option value="8">B8: Nghiệm thu giai đoạn & Thanh toán</option>
+                <option value="9">B9: Nghiệm thu hoàn thành & Bàn giao SD</option>
+                <option value="10">B10: Quyết toán vốn ĐT dự án hoàn thành</option>
               </select>
               <select id="sortProjects" class="input-select">
                 <option value="priority">Sắp xếp: Ưu tiên cảnh báo</option>
@@ -2599,11 +3348,11 @@ body {
         </div>
       </div>
 
-      <!-- 8-Step Interactive Pipeline -->
+      <!-- 10-Step Interactive Pipeline -->
       <div class="pipeline-bar" id="detailPipelineBar"></div>
 
       <div class="drawer-tabs" role="tablist">
-        <button class="drawer-tab active" data-tab="steps">Lộ trình 8 bước & Tiến độ</button>
+        <button class="drawer-tab active" data-tab="steps">Lộ trình 10 bước & Tiến độ</button>
         <button class="drawer-tab" data-tab="info">Thông tin chung & Chỉnh sửa</button>
         <button class="drawer-tab" data-tab="finance">Giải ngân & Chứng từ KBNN</button>
         <button class="drawer-tab" data-tab="issues">Vướng mắc & Bút phê Chủ tịch</button>
@@ -2650,25 +3399,54 @@ body {
             <input type="text" id="newLocation" placeholder="VD: Khu phố 2, phường Quy Nhơn Đông" required />
           </div>
           <div class="form-group">
-            <label for="newFundingSource">Nguồn vốn</label>
+            <label for="newInvestor">Chủ đầu tư</label>
+            <input type="text" id="newInvestor" value="Ban Quản lý phường" placeholder="VD: Ban Quản lý phường" />
+          </div>
+          <div class="form-group">
+            <label for="newProjectType">Nhóm dự án năm 2027</label>
+            <select id="newProjectType">
+              <option value="Khởi công mới năm 2027">Khởi công mới năm 2027</option>
+              <option value="Chuyển tiếp (KC 2026 → HT 2027)">Chuyển tiếp (KC 2026 → HT 2027)</option>
+              <option value="Thanh toán công trình quyết toán">Thanh toán công trình quyết toán</option>
+              <option value="Bổ sung từ nguồn chưa phân bổ">Bổ sung từ nguồn chưa phân bổ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newFundingSource">Nguồn vốn ngân sách phường 2027</label>
             <select id="newFundingSource">
-              <option value="Ngân sách thành phố hỗ trợ + NS phường">NS thành phố hỗ trợ + NS phường</option>
-              <option value="Ngân sách phường">Ngân sách phường</option>
+              <option value="Nguồn vốn cấp quyền sử dụng đất">Nguồn vốn cấp quyền sử dụng đất</option>
+              <option value="Nguồn vốn đầu tư tập trung">Nguồn vốn đầu tư tập trung</option>
               <option value="Ngân sách tỉnh hỗ trợ mục tiêu">Ngân sách tỉnh hỗ trợ mục tiêu</option>
-              <option value="Ngân sách + Xã hội hóa">Ngân sách + Xã hội hóa</option>
+              <option value="Nguồn tăng thu ngân sách phường">Nguồn tăng thu ngân sách phường</option>
             </select>
           </div>
           <div class="form-group">
             <label for="newTotalBudget">Tổng mức đầu tư (Triệu đồng) <span class="req">*</span></label>
-            <input type="number" id="newTotalBudget" min="1" step="1" required placeholder="VD: 3500" />
+            <input type="number" id="newTotalBudget" min="0" step="0.01" required placeholder="VD: 11546" />
           </div>
           <div class="form-group">
-            <label for="newYearPlan">Kế hoạch vốn năm 2027 (Triệu đồng) <span class="req">*</span></label>
-            <input type="number" id="newYearPlan" min="0" step="1" required placeholder="VD: 2000" />
+            <label for="newMediumTermPlan">Mức chi ĐTC 05 năm 2026–2030 (Triệu đồng)</label>
+            <input type="number" id="newMediumTermPlan" min="0" step="0.01" placeholder="VD: 11000" />
           </div>
           <div class="form-group">
-            <label for="newDecisionNo">Số QĐ phê duyệt dự án / BCKTKT</label>
-            <input type="text" id="newDecisionNo" placeholder="VD: 128/QĐ-UBND ngày 15/01/2027" />
+            <label for="newPlan2026">KH vốn năm 2026 (Triệu đồng)</label>
+            <input type="number" id="newPlan2026" min="0" step="0.01" value="0" placeholder="0 nếu khởi công mới 2027" />
+          </div>
+          <div class="form-group">
+            <label for="newYearPlan">Dự toán chi ĐTC năm 2027 (Triệu đồng) <span class="req">*</span></label>
+            <input type="number" id="newYearPlan" min="0" step="0.01" required placeholder="VD: 5000" />
+          </div>
+          <div class="form-group">
+            <label for="newPolicyDecisionNo">QĐ phê duyệt chủ trương đầu tư</label>
+            <input type="text" id="newPolicyDecisionNo" placeholder="VD: 2054/QĐ-UBND (14/8/2026)" />
+          </div>
+          <div class="form-group">
+            <label for="newDecisionNo">Quyết định đầu tư dự án / BCKTKT</label>
+            <input type="text" id="newDecisionNo" placeholder="VD: 3746/QĐ-UBND (20/10/2026)" />
+          </div>
+          <div class="form-group span-2">
+            <label for="newLegalCondition">Điều kiện giao dự toán (Điều 60 Luật 59/2026/QH16)</label>
+            <input type="text" id="newLegalCondition" placeholder="VD: Đã có quyết định đầu tư; đủ điều kiện giao dự toán 2027 (điểm b khoản 2 Điều 60)" />
           </div>
           <div class="form-group">
             <label for="newOfficer">Chuyên viên / Cán bộ phụ trách</label>
@@ -2810,7 +3588,16 @@ window.APP_CONFIG = {
   committee: 'ỦY BAN NHÂN DÂN PHƯỜNG QUY NHƠN ĐÔNG',
   fiscalYear: 2027,
   disbursementTargetPct: 95,
-  storageKey: 'qnd_dau_tu_cong_2027_clean_v1',
+  storageKey: 'qnd_dau_tu_cong_2027_dm_v2',
+  budgetCeiling2027: {
+    totalSource: 86077,
+    savings5Pct: 4303.85,
+    deliveredTotal: 81773.15,
+    sources: {
+      'Nguồn vốn đầu tư tập trung': { raw: 3327, savings: 166.35, delivered: 3160.65 },
+      'Nguồn vốn cấp quyền sử dụng đất': { raw: 82750, savings: 4137.5, delivered: 78612.5 }
+    }
+  },
   syncUrlStorageKey: 'qnd_sync_url_v1',
   defaultSyncUrl: 'https://script.google.com/macros/s/AKfycbzF80wB3OY0qAQliNhWDi0NDP_rmqawR4NkmqknCAUUSqscITjZw9o4NLlENEg2gkoO/exec', // Đã gắn cố định link Web App Google Apps Script
   syncPollMs: 15000
@@ -2825,7 +3612,7 @@ window.ROLES = {
   chuyenvien: {
     id: 'chuyenvien',
     label: 'Chuyên viên ĐTC / ĐC-XD',
-    hint: 'Cập nhật lộ trình 8 bước pháp lý, số QĐ/hợp đồng, tiến độ thi công & báo cáo vướng mắc.'
+    hint: 'Cập nhật lộ trình 10 bước pháp lý (Luật NSNN 59/2026/QH16), số QĐ/hợp đồng, tiến độ thi công & báo cáo vướng mắc.'
   },
   ketoan: {
     id: 'ketoan',
@@ -2839,55 +3626,87 @@ window.ROLES = {
   }
 };
 
-// 8 BƯỚC CHUẨN QUY TRÌNH ĐẦU TƯ CÔNG TỪ QĐ PHÊ DUYỆT ĐẾN NGHIỆM THU & QUYẾT TOÁN
+// 10 BƯỚC QUY TRÌNH QUẢN LÝ DỰ ÁN ĐẦU TƯ CÔNG (LUẬT ĐTC & LUẬT NSNN SỐ 59/2026/QH16 — ÁP DỤNG TỪ 01/01/2027)
 window.STEP_TEMPLATES = [
   {
     step: 1,
-    short: 'Phê duyệt DA',
-    name: 'Bước 1: Phê duyệt dự án đầu tư / Báo cáo KT-KT',
-    desc: 'Quyết định phê duyệt chủ trương, dự án đầu tư hoặc Báo cáo kinh tế - kỹ thuật'
+    short: 'Giao NV & HS',
+    name: 'Bước 1: Giao nhiệm vụ & Chuẩn bị hồ sơ dự án',
+    desc: 'Xác định sự cần thiết, quy mô, TMĐT dự kiến, cơ cấu nguồn vốn (NSNN / hợp pháp). Phân loại nhóm dự án.',
+    tag: 'Phân loại nguồn vốn & nhóm dự án',
+    tagType: ''
   },
   {
     step: 2,
-    short: 'TKBVTC & DT',
-    name: 'Bước 2: Thiết kế bản vẽ thi công & Dự toán',
-    desc: 'Khảo sát, lập, thẩm định và phê duyệt TKBVTC - Dự toán xây dựng công trình'
+    short: 'Thẩm định vốn',
+    name: 'Bước 2: Thẩm định nguồn vốn & Khả năng cân đối vốn',
+    desc: 'Cơ quan chuyên môn thẩm định tính khả thi, nguồn vốn và khả năng cân đối trung hạn & hằng năm.',
+    tag: 'Thẩm định nguồn vốn',
+    tagType: ''
   },
   {
     step: 3,
-    short: 'Đấu thầu & HĐ',
-    name: 'Bước 3: Kế hoạch LCNT, Đấu thầu & Ký hợp đồng',
-    desc: 'Phê duyệt KHLCNT, tổ chức lựa chọn nhà thầu (đấu thầu/chỉ định thầu), ký hợp đồng thi công & TVGS'
+    short: 'Chủ trương ĐT',
+    name: 'Bước 3: Quyết định / Phê duyệt chủ trương đầu tư',
+    desc: 'Nghị quyết HĐND / Quyết định UBND theo phân cấp.',
+    tag: 'Lưu ý: Dự án nhóm C áp dụng cơ chế miễn/rút gọn theo quy định mới',
+    tagType: 'tag-teal'
   },
   {
     step: 4,
-    short: 'GPMB & MB',
-    name: 'Bước 4: Giải phóng mặt bằng & Bàn giao mặt bằng',
-    desc: 'Kiểm đếm, vận động hiến đất/bồi thường, bàn giao mặt bằng sạch cho nhà thầu thi công'
+    short: 'Phê duyệt DA',
+    name: 'Bước 4: Lập, thẩm định & Phê duyệt Dự án đầu tư',
+    desc: 'Lập, thẩm định, phê duyệt Báo cáo NCKT hoặc Báo cáo KT-KT. Xác định tổng mức đầu tư chính thức.',
+    tag: 'Báo cáo NCKT / Báo cáo KT-KT',
+    tagType: ''
   },
   {
     step: 5,
-    short: 'Thi công XD',
-    name: 'Bước 5: Khởi công & Thi công xây dựng công trình',
-    desc: 'Thông báo khởi công, triển khai thi công theo tiến độ hợp đồng, giám sát chất lượng & cộng đồng'
+    short: 'TKBVTC & DT',
+    name: 'Bước 5: Lập, thẩm định & Phê duyệt Thiết kế BVTC - Dự toán',
+    desc: 'Phê duyệt thiết kế bản vẽ thi công & dự toán chi tiết. (Gộp đồng bộ ở B4 nếu là thiết kế 1 bước).',
+    tag: 'Phê duyệt Thiết kế & Dự toán',
+    tagType: ''
   },
   {
     step: 6,
-    short: 'NT & Thanh toán',
-    name: 'Bước 6: Nghiệm thu giai đoạn & Tạm ứng/Thanh toán',
-    desc: 'Nghiệm thu khối lượng hoàn thành từng đợt, kiểm soát chi và giải ngân qua Kho bạc Nhà nước'
+    short: 'Đấu thầu & HĐ',
+    name: 'Bước 6: Kế hoạch LCNT, Đấu thầu & Ký kết hợp đồng',
+    desc: 'Phê duyệt KHLCNT, tổ chức đấu thầu/chỉ định thầu, phê duyệt kết quả, ký kết hợp đồng thi công & tư vấn.',
+    tag: 'Phải có quyết định giao vốn',
+    tagType: 'tag-teal'
   },
   {
     step: 7,
-    short: 'NT đưa vào SD',
-    name: 'Bước 7: Nghiệm thu hoàn thành đưa vào sử dụng',
-    desc: 'Kiểm tra công tác nghiệm thu, lập Biên bản nghiệm thu hoàn thành & bàn giao công trình sử dụng'
+    short: 'GPMB & KC',
+    name: 'Bước 7: Tạm ứng hợp đồng, GPMB & Khởi công xây dựng',
+    desc: 'Bàn giao mặt bằng, tạm ứng vốn theo hợp đồng, thông báo khởi công, triển khai thi công xây dựng.',
+    tag: 'Kiểm soát tạm ứng hợp đồng',
+    tagType: ''
   },
   {
     step: 8,
+    short: 'NT & Thanh toán',
+    name: 'Bước 8: Nghiệm thu giai đoạn & Thanh toán khối lượng hoàn thành',
+    desc: 'Nghiệm thu khối lượng từng đợt, làm thủ tục giải ngân qua Kho bạc Nhà nước.',
+    tag: 'CẢNH BÁO: Hạn chốt Kho bạc 31/01 năm sau',
+    tagType: 'tag-warn'
+  },
+  {
+    step: 9,
+    short: 'Bàn giao SD',
+    name: 'Bước 9: Nghiệm thu hoàn thành & Bàn giao đưa vào sử dụng',
+    desc: 'Kiểm tra nghiệm thu hoàn thành công trình, bàn giao đưa vào khai thác, quản lý tài sản công.',
+    tag: 'Bàn giao & Khai thác',
+    tagType: ''
+  },
+  {
+    step: 10,
     short: 'Quyết toán',
-    name: 'Bước 8: Quyết toán vốn đầu tư dự án hoàn thành',
-    desc: 'Lập hồ sơ quyết toán A-B, thẩm tra & phê duyệt quyết toán vốn đầu tư công, tất toán tài khoản'
+    name: 'Bước 10: Quyết toán vốn đầu tư dự án hoàn thành',
+    desc: 'Lập, thẩm tra, phê duyệt quyết toán vốn đầu tư dự án hoàn thành; tất toán tài khoản dự án.',
+    tag: 'Tất toán & Quyết toán niên độ',
+    tagType: 'tag-teal'
   }
 ];
 
@@ -2895,6 +3714,7 @@ window.STEP_STATUS_META = {
   chua_thuc_hien: { label: 'Chưa thực hiện', cls: 'badge-neutral', pipe: '' },
   dang_thuc_hien: { label: 'Đang thực hiện', cls: 'badge-info', pipe: 'doing' },
   hoan_thanh: { label: 'Hoàn thành', cls: 'badge-success', pipe: 'done' },
+  mien_rut_gon: { label: 'Miễn / Gộp bước', cls: 'badge-teal', pipe: 'exempt' },
   cham_tien_do: { label: 'Chậm tiến độ', cls: 'badge-danger', pipe: 'delayed' },
   vuong_mac: { label: 'Vướng mắc', cls: 'badge-warning', pipe: 'blocked' }
 };
@@ -2909,7 +3729,7 @@ window.PROJECT_STATUS_META = {
 function makeDefaultSteps(decisionNo, startDate) {
   return window.STEP_TEMPLATES.map((tpl, idx) => ({
     step: tpl.step,
-    status: idx === 0 ? 'hoan_thanh' : idx === 1 ? 'dang_thuc_hien' : 'chua_thuc_hien',
+    status: idx === 0 ? 'dang_thuc_hien' : 'chua_thuc_hien',
     planDate: '',
     actualDate: idx === 0 ? (startDate || '') : '',
     docRef: idx === 0 ? (decisionNo || '') : '',
@@ -2920,8 +3740,224 @@ function makeDefaultSteps(decisionNo, startDate) {
 
 window.makeDefaultSteps = makeDefaultSteps;
 
-// DANH SÁCH DỰ ÁN KHỞI TẠO TRỐNG CHO NĂM 2027
-window.SAMPLE_PROJECTS = [];
+// DANH MỤC DỰ ÁN CHÍNH THỨC TỪ SHEET 2_Danh_muc_2027 (DỰ TOÁN CHI ĐTPT NĂM 2027 — LUẬT NSNN 59/2026/QH16)
+window.SAMPLE_PROJECTS = [
+  {
+    id: '8220568',
+    code: '8220568',
+    name: 'Nâng cấp, sửa chữa, cải tạo, chỉnh trang các tuyến đường thuộc Nhơn Lý',
+    investor: 'Ban Quản lý phường',
+    projectType: 'Chuyển tiếp (KC 2026 → HT 2027)',
+    sector: 'Giao thông - Hạ tầng',
+    location: 'Nhơn Lý, phường Quy Nhơn Đông',
+    fundingSource: 'Nguồn vốn cấp quyền sử dụng đất',
+    totalBudget: 11546,
+    prevDisbursed2025: 0,
+    mediumTermPlan: 11000,
+    plan2026: 5000,
+    yearPlan: 4000,
+    constructionPct: 45,
+    status: 'dung_tien_do',
+    policyDecisionNo: '2054/QĐ-UBND (14/8/2026)',
+    decisionNo: '3746/QĐ-UBND (20/10/2026)',
+    legalCondition: 'Đủ điều kiện (điểm a, b khoản 2 Điều 60 Luật 59/2026/QH16)',
+    officer: 'Ban Quản lý phường',
+    contractor: 'Đang cập nhật',
+    supervisor: 'Đang cập nhật',
+    startDate: '2026-08-14',
+    endDate: '2027-12-31',
+    scale: 'Dự án chuyển tiếp khởi công năm 2026, hoàn thành năm 2027; tổng mức đầu tư 11.546 trđ, mức chi 5 năm NS phường 11.000 trđ, KH vốn 2026 là 5.000 trđ, dự toán 2027 là 4.000 trđ.',
+    steps: [
+      { step: 1, status: 'hoan_thanh', planDate: '', actualDate: '2026-07-15', docRef: '', owner: 'Ban Quản lý phường', note: 'Đã hoàn thành chuẩn bị hồ sơ dự án.' },
+      { step: 2, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-05', docRef: '', owner: 'Phòng KTHT&ĐT', note: 'Đã thẩm định nguồn vốn & khả năng cân đối.' },
+      { step: 3, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-14', docRef: '2054/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định phê duyệt chủ trương đầu tư.' },
+      { step: 4, status: 'hoan_thanh', planDate: '', actualDate: '2026-10-20', docRef: '3746/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định đầu tư dự án (TMĐT 11.546 trđ).' },
+      { step: 5, status: 'hoan_thanh', planDate: '', actualDate: '2026-10-20', docRef: '3746/QĐ-UBND', owner: 'Ban Quản lý phường', note: 'Thiết kế & dự toán đã phê duyệt.' },
+      { step: 6, status: 'hoan_thanh', planDate: '', actualDate: '2026-11-25', docRef: '', owner: 'Ban Quản lý phường', note: 'Đã tổ chức LCNT và ký hợp đồng khởi công năm 2026.' },
+      { step: 7, status: 'dang_thuc_hien', planDate: '2027-09-30', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: 'Dự án chuyển tiếp khởi công 2026, tiếp tục thi công năm 2027.' },
+      { step: 8, status: 'dang_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Kế toán / Ban QLDA', note: 'Giải ngân dự toán 2027 (4.000 trđ); lưu ý hạn chốt Kho bạc 31/01/2028.' },
+      { step: 9, status: 'chua_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 10, status: 'chua_thuc_hien', planDate: '2028-03-31', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' }
+    ],
+    disbursements: [],
+    issues: [],
+    history: [
+      { time: '2026-12-24 14:10', role: 'Chuyên viên ĐTC / ĐC-XD', text: 'Nạp hồ sơ dự án chính thức từ Phụ lục 2_Danh_muc_2027 (Dự toán 2027: 4.000 trđ).' }
+    ]
+  },
+  {
+    id: '8218791',
+    code: '8218791',
+    name: 'Nâng cấp, sửa chữa, cải tạo, chỉnh trang các tuyến đường thuộc Nhơn Bình',
+    investor: 'Ban Quản lý phường',
+    projectType: 'Chuyển tiếp (KC 2026 → HT 2027)',
+    sector: 'Giao thông - Hạ tầng',
+    location: 'Nhơn Bình, phường Quy Nhơn Đông',
+    fundingSource: 'Nguồn vốn cấp quyền sử dụng đất',
+    totalBudget: 16089,
+    prevDisbursed2025: 0,
+    mediumTermPlan: 16000,
+    plan2026: 5000,
+    yearPlan: 4000,
+    constructionPct: 40,
+    status: 'dung_tien_do',
+    policyDecisionNo: '2051/QĐ-UBND (14/8/2026)',
+    decisionNo: '3745/QĐ-UBND (20/10/2026)',
+    legalCondition: 'Đủ điều kiện (điểm a, b khoản 2 Điều 60 Luật 59/2026/QH16)',
+    officer: 'Ban Quản lý phường',
+    contractor: 'Đang cập nhật',
+    supervisor: 'Đang cập nhật',
+    startDate: '2026-08-14',
+    endDate: '2027-12-31',
+    scale: 'Dự án chuyển tiếp khởi công năm 2026, hoàn thành năm 2027; tổng mức đầu tư 16.089 trđ, mức chi 5 năm NS phường 16.000 trđ, KH vốn 2026 là 5.000 trđ, dự toán 2027 là 4.000 trđ.',
+    steps: [
+      { step: 1, status: 'hoan_thanh', planDate: '', actualDate: '2026-07-15', docRef: '', owner: 'Ban Quản lý phường', note: 'Đã hoàn thành chuẩn bị hồ sơ dự án.' },
+      { step: 2, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-05', docRef: '', owner: 'Phòng KTHT&ĐT', note: 'Đã thẩm định nguồn vốn & khả năng cân đối.' },
+      { step: 3, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-14', docRef: '2051/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định phê duyệt chủ trương đầu tư.' },
+      { step: 4, status: 'hoan_thanh', planDate: '', actualDate: '2026-10-20', docRef: '3745/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định đầu tư dự án (TMĐT 16.089 trđ).' },
+      { step: 5, status: 'hoan_thanh', planDate: '', actualDate: '2026-10-20', docRef: '3745/QĐ-UBND', owner: 'Ban Quản lý phường', note: 'Thiết kế & dự toán đã phê duyệt.' },
+      { step: 6, status: 'hoan_thanh', planDate: '', actualDate: '2026-11-25', docRef: '', owner: 'Ban Quản lý phường', note: 'Đã tổ chức LCNT và ký hợp đồng khởi công năm 2026.' },
+      { step: 7, status: 'dang_thuc_hien', planDate: '2027-09-30', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: 'Dự án chuyển tiếp khởi công 2026, tiếp tục thi công năm 2027.' },
+      { step: 8, status: 'dang_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Kế toán / Ban QLDA', note: 'Giải ngân dự toán 2027 (4.000 trđ); lưu ý hạn chốt Kho bạc 31/01/2028.' },
+      { step: 9, status: 'chua_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 10, status: 'chua_thuc_hien', planDate: '2028-03-31', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' }
+    ],
+    disbursements: [],
+    issues: [],
+    history: [
+      { time: '2026-12-24 14:10', role: 'Chuyên viên ĐTC / ĐC-XD', text: 'Nạp hồ sơ dự án chính thức từ Phụ lục 2_Danh_muc_2027 (Dự toán 2027: 4.000 trđ).' }
+    ]
+  },
+  {
+    id: '8220539',
+    code: '8220539',
+    name: 'Xây dựng hoa viên khu đất CX-01 dọc kè Lý Chánh - Lý Hòa',
+    investor: 'Ban Quản lý phường',
+    projectType: 'Khởi công mới năm 2027',
+    sector: 'Chỉnh trang đô thị',
+    location: 'Khu đất CX-01 dọc kè Lý Chánh - Lý Hòa, phường Quy Nhơn Đông',
+    fundingSource: 'Nguồn vốn cấp quyền sử dụng đất',
+    totalBudget: 8198,
+    prevDisbursed2025: 0,
+    mediumTermPlan: 8000,
+    plan2026: 0,
+    yearPlan: 5000,
+    constructionPct: 0,
+    status: 'dung_tien_do',
+    policyDecisionNo: '2047/QĐ-UBND (13/8/2026)',
+    decisionNo: '4545/QĐ-UBND (19/11/2026)',
+    legalCondition: 'Đã có quyết định đầu tư; đủ điều kiện giao dự toán 2027 (điểm b khoản 2 Điều 60 Luật 59/2026/QH16)',
+    officer: 'Ban Quản lý phường',
+    contractor: 'Chưa lựa chọn (KC mới 2027)',
+    supervisor: 'Chưa lựa chọn',
+    startDate: '2027-01-01',
+    endDate: '2027-12-31',
+    scale: 'Dự án khởi công mới năm 2027; tổng mức đầu tư 8.198 trđ, mức chi 5 năm NS phường 8.000 trđ, dự toán 2027 là 5.000 trđ.',
+    steps: [
+      { step: 1, status: 'hoan_thanh', planDate: '', actualDate: '2026-07-20', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 2, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-05', docRef: '', owner: 'Phòng KTHT&ĐT', note: '' },
+      { step: 3, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-13', docRef: '2047/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định phê duyệt chủ trương đầu tư.' },
+      { step: 4, status: 'hoan_thanh', planDate: '', actualDate: '2026-11-19', docRef: '4545/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định đầu tư dự án (TMĐT 8.198 trđ); đủ điều kiện giao dự toán 2027.' },
+      { step: 5, status: 'dang_thuc_hien', planDate: '2027-02-28', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: 'Hoàn thiện TKBVTC - Dự toán (hoặc gộp nếu thiết kế 1 bước).' },
+      { step: 6, status: 'chua_thuc_hien', planDate: '2027-04-15', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: 'Tổ chức LCNT sau khi có QĐ giao dự toán 2027.' },
+      { step: 7, status: 'chua_thuc_hien', planDate: '2027-05-01', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 8, status: 'chua_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Kế toán / Ban QLDA', note: 'Hạn chốt giải ngân Kho bạc 31/01/2028.' },
+      { step: 9, status: 'chua_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 10, status: 'chua_thuc_hien', planDate: '2028-03-31', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' }
+    ],
+    disbursements: [],
+    issues: [],
+    history: [
+      { time: '2026-12-24 14:10', role: 'Chuyên viên ĐTC / ĐC-XD', text: 'Nạp hồ sơ dự án khởi công mới 2027 từ Phụ lục 2_Danh_muc_2027 (Dự toán 2027: 5.000 trđ).' }
+    ]
+  },
+  {
+    id: '8131397',
+    code: '8131397',
+    name: 'Nâng cấp Trường Tiểu học và Trung học cơ sở Nhơn Lý; hạng mục: Xây dựng khối nhà 03 tầng và các hạng mục phụ trợ',
+    investor: 'Ban Quản lý phường',
+    projectType: 'Khởi công mới năm 2027',
+    sector: 'Giáo dục',
+    location: 'Nhơn Lý, phường Quy Nhơn Đông',
+    fundingSource: 'Nguồn vốn cấp quyền sử dụng đất',
+    totalBudget: 32443,
+    prevDisbursed2025: 0,
+    mediumTermPlan: 32000,
+    plan2026: 0,
+    yearPlan: 15000,
+    constructionPct: 0,
+    status: 'dung_tien_do',
+    policyDecisionNo: '1994/QĐ-UBND (06/8/2026)',
+    decisionNo: '4717/QĐ-UBND (08/12/2026)',
+    legalCondition: 'Đã có quyết định đầu tư; đủ điều kiện giao dự toán 2027 (điểm b khoản 2 Điều 60 Luật 59/2026/QH16)',
+    officer: 'Ban Quản lý phường',
+    contractor: 'Chưa lựa chọn (KC mới 2027)',
+    supervisor: 'Chưa lựa chọn',
+    startDate: '2027-01-01',
+    endDate: '2028-08-30',
+    scale: 'Dự án khởi công mới năm 2027; xây dựng khối nhà 03 tầng và các hạng mục phụ trợ; TMĐT 32.443 trđ, mức chi 5 năm NS phường 32.000 trđ, dự toán 2027 là 15.000 trđ.',
+    steps: [
+      { step: 1, status: 'hoan_thanh', planDate: '', actualDate: '2026-07-10', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 2, status: 'hoan_thanh', planDate: '', actualDate: '2026-07-28', docRef: '', owner: 'Phòng KTHT&ĐT', note: '' },
+      { step: 3, status: 'hoan_thanh', planDate: '', actualDate: '2026-08-06', docRef: '1994/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định phê duyệt chủ trương đầu tư.' },
+      { step: 4, status: 'hoan_thanh', planDate: '', actualDate: '2026-12-08', docRef: '4717/QĐ-UBND', owner: 'UBND phường Quy Nhơn Đông', note: 'Quyết định đầu tư dự án (TMĐT 32.443 trđ); đủ điều kiện giao dự toán 2027.' },
+      { step: 5, status: 'dang_thuc_hien', planDate: '2027-03-15', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: 'Lập, thẩm định & phê duyệt TKBVTC - Dự toán.' },
+      { step: 6, status: 'chua_thuc_hien', planDate: '2027-05-01', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: 'Tổ chức đấu thầu sau khi có QĐ giao dự toán 2027.' },
+      { step: 7, status: 'chua_thuc_hien', planDate: '2027-05-20', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 8, status: 'chua_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: '', owner: 'Kế toán / Ban QLDA', note: 'Giải ngân dự toán 2027 (15.000 trđ); hạn chốt Kho bạc 31/01/2028.' },
+      { step: 9, status: 'chua_thuc_hien', planDate: '2028-08-30', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' },
+      { step: 10, status: 'chua_thuc_hien', planDate: '2028-11-30', actualDate: '', docRef: '', owner: 'Ban Quản lý phường', note: '' }
+    ],
+    disbursements: [],
+    issues: [],
+    history: [
+      { time: '2026-12-24 14:10', role: 'Chuyên viên ĐTC / ĐC-XD', text: 'Nạp hồ sơ dự án khởi công mới 2027 từ Phụ lục 2_Danh_muc_2027 (Dự toán 2027: 15.000 trđ).' }
+    ]
+  },
+  {
+    id: 'QND-2027-QT',
+    code: 'QND-2027-QT',
+    name: 'Vốn thanh toán các công trình quyết toán (Nguồn vốn đầu tư tập trung)',
+    investor: 'Ban Quản lý phường / UBND phường',
+    projectType: 'Thanh toán công trình quyết toán',
+    sector: 'Hành chính công',
+    location: 'Địa bàn phường Quy Nhơn Đông',
+    fundingSource: 'Nguồn vốn đầu tư tập trung',
+    totalBudget: 1000,
+    prevDisbursed2025: 0,
+    mediumTermPlan: 1000,
+    plan2026: 0,
+    yearPlan: 1000,
+    constructionPct: 100,
+    status: 'dung_tien_do',
+    policyDecisionNo: 'Theo QĐ giao dự toán NSNN 2027',
+    decisionNo: 'Thanh toán các công trình đã phê duyệt quyết toán',
+    legalCondition: 'Phân bổ chi tiết từ nguồn vốn đầu tư tập trung năm 2027 (Mục I.1 Phụ lục 2_Danh_muc_2027)',
+    officer: 'Kế toán / Ban Quản lý phường',
+    contractor: 'Các nhà thầu đã hoàn thành quyết toán',
+    supervisor: '—',
+    startDate: '2027-01-01',
+    endDate: '2027-12-31',
+    scale: 'Bố trí 1.000 trđ từ nguồn vốn đầu tư tập trung năm 2027 (trên tổng 3.160,65 trđ sau tiết kiệm 5%) để thanh toán các công trình quyết toán.',
+    steps: [
+      { step: 1, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 2, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'Phòng KTHT&ĐT', note: '' },
+      { step: 3, status: 'mien_rut_gon', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: 'Khoản vốn thanh toán quyết toán.' },
+      { step: 4, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 5, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 6, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 7, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 8, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 9, status: 'hoan_thanh', planDate: '', actualDate: '', docRef: '', owner: 'UBND phường', note: '' },
+      { step: 10, status: 'dang_thuc_hien', planDate: '2027-12-31', actualDate: '', docRef: 'Mục I.1 - PL 2027', owner: 'Kế toán phường', note: 'Thanh toán dứt điểm các công trình đã phê duyệt quyết toán, không để nợ đọng XDCB.' }
+    ],
+    disbursements: [],
+    issues: [],
+    history: [
+      { time: '2026-12-24 14:10', role: 'Chuyên viên ĐTC / ĐC-XD', text: 'Nạp khoản mục Mục I.1 từ Phụ lục 2_Danh_muc_2027 (Dự toán 2027: 1.000 trđ).' }
+    ]
+  }
+];
 
   </script>
   <script>
@@ -2940,9 +3976,11 @@ window.SAMPLE_PROJECTS = [];
     projects: [],
     currentView: 'dashboard',
     currentRole: 'chutich',
-    viewMode: 'table', // 'table' | 'cards'
+    viewMode: (window.innerWidth <= 640 ? 'cards' : 'table'), // 'table' | 'cards'
     searchQuery: '',
     filterStatus: 'all',
+    filterSource: 'all',
+    filterType: 'all',
     filterSector: 'all',
     filterStep: 'all',
     sortBy: 'priority',
@@ -2961,7 +3999,7 @@ window.SAMPLE_PROJECTS = [];
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          state.projects = parsed;
+          state.projects = parsed.map(normalizeProjectSteps);
           return;
         }
       }
@@ -3077,7 +4115,7 @@ window.SAMPLE_PROJECTS = [];
     if (isUserActivelyTyping()) return;
     const pending = syncState.pendingRemote;
     syncState.pendingRemote = null;
-    state.projects = pending.data;
+    state.projects = pending.data.map(normalizeProjectSteps);
     syncState.lastUpdatedAt = pending.updatedAt;
     saveLocalOnly();
     renderAll();
@@ -3098,8 +4136,8 @@ window.SAMPLE_PROJECTS = [];
       const res = await resp.json();
       if (!res || res.ok === false) throw new Error(res?.error || 'Phản hồi không hợp lệ');
 
-      if (res.data === null || !Array.isArray(res.data)) {
-        // Google Sheet còn trống → khởi tạo dữ liệu hiện tại lên làm bản gốc
+      if (res.data === null || !Array.isArray(res.data) || (isInitial && res.data.length === 0 && state.projects.length > 0)) {
+        // Google Sheet còn trống (hoặc mảng rỗng []) trong khi bản mới đã nạp sẵn danh mục 2027 → tự động đẩy lên làm bản gốc
         syncState.isPulling = false;
         await pushToCloudNow(true);
         return;
@@ -3110,7 +4148,7 @@ window.SAMPLE_PROJECTS = [];
           syncState.pendingRemote = { data: res.data, updatedAt: res.updatedAt };
         } else {
           const hadPrev = Boolean(syncState.lastUpdatedAt);
-          state.projects = res.data;
+          state.projects = res.data.map(normalizeProjectSteps);
           syncState.lastUpdatedAt = res.updatedAt;
           saveLocalOnly();
           renderAll();
@@ -3236,13 +4274,35 @@ window.SAMPLE_PROJECTS = [];
     return Math.min(100, Math.round((getDisbursed(project) / plan) * 1000) / 10);
   }
 
+  function normalizeProjectSteps(project) {
+    if (!project) return project;
+    const existing = Array.isArray(project.steps) ? project.steps : [];
+    const byStep = new Map(existing.map((s) => [Number(s.step), s]));
+    project.steps = STEP_TEMPLATES.map((tpl) => {
+      const found = byStep.get(tpl.step);
+      return found
+        ? {
+            step: tpl.step,
+            status: STEP_STATUS_META[found.status] ? found.status : 'chua_thuc_hien',
+            planDate: found.planDate || '',
+            actualDate: found.actualDate || '',
+            docRef: found.docRef || '',
+            owner: found.owner || '',
+            note: found.note || ''
+          }
+        : { step: tpl.step, status: 'chua_thuc_hien', planDate: '', actualDate: '', docRef: '', owner: '', note: '' };
+    });
+    return project;
+  }
+
   function getCurrentStep(project) {
     const steps = project.steps || [];
+    const total = STEP_TEMPLATES.length;
     const active = steps.find((s) => s.status === 'vuong_mac' || s.status === 'cham_tien_do' || s.status === 'dang_thuc_hien');
     if (active) return active.step;
-    const completed = steps.filter((s) => s.status === 'hoan_thanh');
-    if (completed.length === 8) return 8;
-    return completed.length > 0 ? Math.min(8, completed[completed.length - 1].step + 1) : 1;
+    const completed = steps.filter((s) => s.status === 'hoan_thanh' || s.status === 'mien_rut_gon');
+    if (completed.length >= total) return total;
+    return completed.length > 0 ? Math.min(total, completed[completed.length - 1].step + 1) : 1;
   }
 
   function getCompletedStepCount(project) {
@@ -3308,10 +4368,15 @@ window.SAMPLE_PROJECTS = [];
     const completedCount = state.projects.filter((p) => p.status === 'hoan_thanh').length;
     const alertCount = state.projects.filter((p) => p.status === 'cham_tien_do' || p.status === 'vuong_mac' || getOpenIssuesCount(p) > 0).length;
 
-    // 4 KPI Cards
+    // 4 KPI Cards (UI/UX Pro Max: crisp SVG icon medallions & clear hierarchy)
     document.getElementById('kpiGrid').innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-label">Tổng số dự án trên địa bàn</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Tổng số dự án trên địa bàn</div>
+          <div class="kpi-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+        </div>
         <div class="kpi-value">${totalProjects} <span style="font-size:14px;font-weight:600;color:var(--slate-500)">dự án</span></div>
         <div class="kpi-sub">
           <span>Hoàn thành đưa vào SD: <strong>${completedCount}</strong></span>
@@ -3320,15 +4385,25 @@ window.SAMPLE_PROJECTS = [];
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-label">Tổng mức đầu tư & KH vốn ${APP_CONFIG.fiscalYear}</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Tổng mức đầu tư & Dự toán ${APP_CONFIG.fiscalYear}</div>
+          <div class="kpi-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+        </div>
         <div class="kpi-value">${fmtBillion(totalBudget)}</div>
         <div class="kpi-sub">
-          <span>KH vốn năm ${APP_CONFIG.fiscalYear}: <strong>${fmtBillion(totalPlan)}</strong></span>
+          <span>Đã phân bổ ${APP_CONFIG.fiscalYear}: <strong>${fmtBillion(totalPlan)}</strong></span>
         </div>
       </div>
 
       <div class="kpi-card kpi-emerald">
-        <div class="kpi-label">Lũy kế giải ngân năm ${APP_CONFIG.fiscalYear}</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Lũy kế giải ngân năm ${APP_CONFIG.fiscalYear}</div>
+          <div class="kpi-icon-badge icon-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+        </div>
         <div class="kpi-value" style="color:${disbursePct >= 75 ? 'var(--emerald)' : disbursePct >= 50 ? 'var(--primary)' : 'var(--amber)'}">${disbursePct}%</div>
         <div class="kpi-sub">
           <span>Đã giải ngân: <strong>${fmtBillion(totalDisbursed)}</strong></span>
@@ -3340,13 +4415,86 @@ window.SAMPLE_PROJECTS = [];
       </div>
 
       <div class="kpi-card ${alertCount > 0 ? 'kpi-crimson' : 'kpi-emerald'}">
-        <div class="kpi-label">Dự án cần Chủ tịch chỉ đạo</div>
+        <div class="kpi-top-row">
+          <div class="kpi-label">Dự án cần Chủ tịch chỉ đạo</div>
+          <div class="kpi-icon-badge ${alertCount > 0 ? 'icon-crimson' : 'icon-emerald'}" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+        </div>
         <div class="kpi-value" style="color:${alertCount > 0 ? 'var(--crimson)' : 'var(--emerald)'}">${alertCount}</div>
         <div class="kpi-sub">
           <span>${alertCount > 0 ? 'Chậm tiến độ hoặc vướng GPMB/thủ tục' : 'Tất cả dự án đang đúng tiến độ'}</span>
         </div>
       </div>
     `;
+
+    
+    // Budget Balance Card (Cân đối nguồn Luật NSNN 59/2026/QH16)
+    const ceiling = APP_CONFIG.budgetCeiling2027;
+    const balanceEl = document.getElementById('budgetBalanceCard');
+    if (ceiling && balanceEl) {
+      const allocDttt = state.projects
+        .filter((p) => p.fundingSource === 'Nguồn vốn đầu tư tập trung')
+        .reduce((s, p) => s + Number(p.yearPlan || 0), 0);
+      const allocSdd = state.projects
+        .filter((p) => p.fundingSource === 'Nguồn vốn cấp quyền sử dụng đất')
+        .reduce((s, p) => s + Number(p.yearPlan || 0), 0);
+      const allocTotal = state.projects.reduce((s, p) => s + Number(p.yearPlan || 0), 0);
+      const unallocTotal = Math.round((ceiling.deliveredTotal - allocTotal) * 100) / 100;
+      const unallocDttt = Math.round((ceiling.sources['Nguồn vốn đầu tư tập trung'].delivered - allocDttt) * 100) / 100;
+      const unallocSdd = Math.round((ceiling.sources['Nguồn vốn cấp quyền sử dụng đất'].delivered - allocSdd) * 100) / 100;
+      const isOver = unallocTotal < 0;
+
+      balanceEl.innerHTML = `
+        <div class="card-header" style="margin-bottom:12px">
+          <div>
+            <h2 class="card-title">Cân đối nguồn & Phân bổ dự toán chi ĐTPT năm 2027 (Luật NSNN 59/2026/QH16)</h2>
+            <p class="card-desc">Đơn vị: Triệu đồng — Tự động trừ số vốn chưa phân bổ chi tiết khi thêm hoặc điều chỉnh dự toán dự án</p>
+          </div>
+          <span class="badge ${isOver ? 'badge-danger' : 'badge-info'}">${isOver ? 'CẢNH BÁO: Vượt trần dự toán!' : 'Đảm bảo cân đối nguồn 2027'}</span>
+        </div>
+        <div class="alloc-meter-wrap">
+          <div class="alloc-meter-head">
+            <span>Tỷ lệ phân bổ chi tiết trên dự toán được giao: <strong style="color:var(--emerald)">${Math.min(100, Math.round((allocTotal / ceiling.deliveredTotal) * 1000) / 10)}%</strong> (${fmtMoney(allocTotal)} / ${fmtMoney(ceiling.deliveredTotal)} trđ)</span>
+            <span>Dự phòng chưa phân bổ: <strong style="color:${isOver ? 'var(--crimson)' : 'var(--amber)'}">${Math.max(0, Math.round((unallocTotal / ceiling.deliveredTotal) * 1000) / 10)}%</strong></span>
+          </div>
+          <div class="alloc-meter-track">
+            <div class="alloc-meter-seg-alloc" style="width:${Math.min(100, Math.max(0, (allocTotal / ceiling.deliveredTotal) * 100))}%"></div>
+            <div class="alloc-meter-seg-unalloc" style="width:${Math.max(0, Math.min(100, (unallocTotal / ceiling.deliveredTotal) * 100))}%"></div>
+          </div>
+        </div>
+        <div class="budget-strip-grid">
+          <div class="budget-stat">
+            <div class="budget-stat-lbl">Dự toán nguồn gốc 2027</div>
+            <div class="budget-stat-val">${fmtMoney(ceiling.totalSource)} tr</div>
+            <div class="budget-stat-sub">ĐTTT: 3.327 • SDĐ: 82.750</div>
+          </div>
+          <div class="budget-stat">
+            <div class="budget-stat-lbl">Tiết kiệm chi 5%</div>
+            <div class="budget-stat-val">${fmtMoney(ceiling.savings5Pct)} tr</div>
+            <div class="budget-stat-sub">ĐTTT: 166,35 • SDĐ: 4.137,5</div>
+          </div>
+          <div class="budget-stat stat-highlight">
+            <div class="budget-stat-lbl">Dự toán được giao (sau TK 5%)</div>
+            <div class="budget-stat-val" style="color:var(--primary)">${fmtMoney(ceiling.deliveredTotal)} tr</div>
+            <div class="budget-stat-sub">ĐTTT: 3.160,65 • SDĐ: 78.612,5</div>
+          </div>
+          <div class="budget-stat">
+            <div class="budget-stat-lbl">Đã phân bổ chi tiết (${state.projects.length} mục)</div>
+            <div class="budget-stat-val" style="color:var(--emerald)">${fmtMoney(allocTotal)} tr</div>
+            <div class="budget-stat-sub">ĐTTT: ${fmtMoney(allocDttt)} • SDĐ: ${fmtMoney(allocSdd)}</div>
+          </div>
+          <div class="budget-stat ${isOver ? 'stat-danger' : 'stat-warn'}">
+            <div class="budget-stat-lbl">Chưa phân bổ chi tiết (dự phòng)</div>
+            <div class="budget-stat-val" style="color:${isOver ? 'var(--crimson)' : 'var(--amber)'}">${fmtMoney(unallocTotal)} tr</div>
+            <div class="budget-stat-sub">ĐTTT: ${fmtMoney(unallocDttt)} • SDĐ: ${fmtMoney(unallocSdd)}</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--slate-500)">
+          (*) Thực hiện theo khoản 4 Điều 32, khoản 5–6 Điều 54 và Điều 60 Luật NSNN số 59/2026/QH16. Khoản chưa phân bổ chi tiết giao bổ sung khi dự án đủ điều kiện và báo cáo Thường trực HĐND / HĐND phường tại kỳ họp gần nhất.
+        </div>
+      `;
+    }
 
     // Bar Chart: Kế hoạch vốn vs Đã giải ngân
     const maxPlan = Math.max(...state.projects.map((p) => Number(p.yearPlan || 0)), 1);
@@ -3375,53 +4523,122 @@ window.SAMPLE_PROJECTS = [];
       .join('');
     document.getElementById('barChartContainer').innerHTML = barHtml || '<div class="empty-state">Chưa có dự án nào.</div>';
 
-    // Donut Chart: Cơ cấu trạng thái
+    // Donut Chart: Cơ cấu trạng thái (3D Extruded + Interactive Hover Pop-Out)
     const statusOrder = ['hoan_thanh', 'dung_tien_do', 'vuong_mac', 'cham_tien_do'];
+    const statusShade = {
+      hoan_thanh: '#047857',
+      dung_tien_do: '#1e40af',
+      vuong_mac: '#b45309',
+      cham_tien_do: '#991b1b'
+    };
     const counts = statusOrder.map((key) => ({
       key,
       meta: PROJECT_STATUS_META[key],
+      shade: statusShade[key],
       count: state.projects.filter((p) => p.status === key).length
     }));
-    const radius = 68;
+    const radius = 72;
     const circumference = 2 * Math.PI * radius;
     let offset = 0;
-    const segments = counts
-      .filter((c) => c.count > 0)
-      .map((c) => {
-        const len = (c.count / Math.max(totalProjects, 1)) * circumference;
-        const seg = `<circle cx="90" cy="90" r="${radius}" fill="none" stroke="${c.meta.color}" stroke-width="22" stroke-dasharray="${len} ${circumference - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 90 90)" />`;
-        offset += len;
-        return seg;
-      })
-      .join('');
+    const sliceGroups = [];
+    const activeCount = counts.filter((x) => x.count > 0).length;
 
-    document.getElementById('donutChartContainer').innerHTML = `
-      <div class="donut-svg-box">
-        <svg viewBox="0 0 180 180" width="180" height="180">
-          <circle cx="90" cy="90" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="22" />
-          ${segments}
+    counts.forEach((c) => {
+      if (c.count <= 0) return;
+      const len = (c.count / Math.max(totalProjects, 1)) * circumference;
+      const gap = activeCount > 1 ? 3 : 0;
+      const drawLen = Math.max(2, len - gap);
+      sliceGroups.push(`
+        <g class="donut-slice-g" data-status-key="${c.key}">
+          <circle class="donut-seg-base" cx="100" cy="108" r="${radius}" fill="none" stroke="${c.shade}" stroke-width="24" stroke-dasharray="${drawLen} ${circumference - drawLen}" stroke-dashoffset="${-offset}" transform="rotate(-90 100 108)" />
+          <circle class="donut-seg" cx="100" cy="100" r="${radius}" fill="none" stroke="${c.meta.color}" stroke-width="24" stroke-dasharray="${drawLen} ${circumference - drawLen}" stroke-dashoffset="${-offset}" transform="rotate(-90 100 100)" />
+        </g>
+      `);
+      offset += len;
+    });
+
+    const donutContainer = document.getElementById('donutChartContainer');
+    donutContainer.innerHTML = `
+      <div class="donut-3d-stage" id="donut3dStage">
+        <svg class="donut-3d-svg" viewBox="0 0 200 208" width="210" height="210">
+          <defs>
+            <linearGradient id="donutGloss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.14"/>
+            </linearGradient>
+          </defs>
+          <!-- 3D Extruded Neutral Track -->
+          <circle cx="100" cy="108" r="${radius}" fill="none" stroke="#cbd5e1" stroke-width="24" />
+          <circle cx="100" cy="100" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="24" />
+          <!-- Interactive 3D Slices (Base + Top grouped together) -->
+          ${sliceGroups.join('')}
+          <!-- Specular Highlight Overlay -->
+          <circle cx="100" cy="100" r="${radius}" fill="none" stroke="url(#donutGloss)" stroke-width="24" style="pointer-events:none" />
         </svg>
-        <div class="donut-center">
-          <div class="donut-center-num">${totalProjects}</div>
-          <div class="donut-center-lbl">Tổng dự án</div>
+        <div class="donut-3d-center" id="donut3dCenter">
+          <div class="donut-center-num" id="donutCenterNum">${totalProjects}</div>
+          <div class="donut-center-lbl" id="donutCenterLbl">Tổng dự án</div>
         </div>
       </div>
-      <div class="donut-legend">
+      <div class="donut-legend" id="donutLegend">
         ${counts
-          .map(
-            (c) => `
-          <div class="donut-legend-item">
+          .map((c) => {
+            const pct = totalProjects > 0 ? Math.round((c.count / totalProjects) * 100) : 0;
+            return `
+          <div class="donut-legend-item" data-status-key="${c.key}" style="--seg-color:${c.meta.color}" title="Đưa chuột để nổi khối • Nhấn để lọc danh mục">
             <span class="donut-legend-left"><i class="dot" style="background:${c.meta.color}"></i>${c.meta.label}</span>
-            <strong>${c.count}</strong>
-          </div>`
-          )
+            <strong class="tabular">${c.count} <span style="font-size:11px;font-weight:500;color:var(--slate-400)">(${pct}%)</span></strong>
+          </div>`;
+          })
           .join('')}
       </div>
     `;
 
+    // Bind 3D Donut Hover Pop-Out & Click-to-Filter
+    const stageEl = document.getElementById('donut3dStage');
+    const centerNumEl = document.getElementById('donutCenterNum');
+    const centerLblEl = document.getElementById('donutCenterLbl');
+    const countMap = Object.fromEntries(counts.map((c) => [c.key, c]));
+
+    const activateStatus = (key) => {
+      const info = countMap[key];
+      if (!info || !stageEl) return;
+      stageEl.classList.add('has-active');
+      donutContainer.querySelectorAll('[data-status-key]').forEach((el) => {
+        el.classList.toggle('is-active', el.dataset.statusKey === key);
+      });
+      const pct = totalProjects > 0 ? Math.round((info.count / totalProjects) * 100) : 0;
+      centerNumEl.textContent = info.count;
+      centerNumEl.style.color = info.meta.color;
+      centerLblEl.textContent = `${info.meta.label} (${pct}%)`;
+    };
+
+    const resetStatus = () => {
+      if (!stageEl) return;
+      stageEl.classList.remove('has-active');
+      donutContainer.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
+      centerNumEl.textContent = totalProjects;
+      centerNumEl.style.color = 'var(--slate-900)';
+      centerLblEl.textContent = 'Tổng dự án';
+    };
+
+    donutContainer.querySelectorAll('[data-status-key]').forEach((el) => {
+      el.addEventListener('mouseenter', () => activateStatus(el.dataset.statusKey));
+      el.addEventListener('mouseleave', resetStatus);
+      el.addEventListener('click', () => {
+        const key = el.dataset.statusKey;
+        state.filterStatus = key;
+        const sel = document.getElementById('filterStatus');
+        if (sel) sel.value = key;
+        switchView('projects');
+        renderProjectsView();
+      });
+    });
+
     // Alerts list
     const alerts = state.projects.filter(
-      (p) => p.status === 'vuong_mac' || p.status === 'cham_tien_do' || getOpenIssuesCount(p) > 0 || (getDisbursePct(p) < 35 && getCurrentStep(p) >= 3)
+      (p) => p.status === 'vuong_mac' || p.status === 'cham_tien_do' || getOpenIssuesCount(p) > 0 || (getDisbursePct(p) < 35 && getCurrentStep(p) >= 6)
     );
     document.getElementById('alertList').innerHTML =
       alerts.length === 0
@@ -3472,10 +4689,12 @@ window.SAMPLE_PROJECTS = [];
     const q = state.searchQuery.trim().toLowerCase();
     let list = state.projects.filter((p) => {
       if (state.filterStatus !== 'all' && p.status !== state.filterStatus) return false;
+      if (state.filterSource !== 'all' && p.fundingSource !== state.filterSource) return false;
+      if (state.filterType !== 'all' && p.projectType !== state.filterType) return false;
       if (state.filterSector !== 'all' && p.sector !== state.filterSector) return false;
       if (state.filterStep !== 'all' && String(getCurrentStep(p)) !== state.filterStep) return false;
       if (q) {
-        const hay = `${p.code} ${p.name} ${p.location} ${p.contractor} ${p.officer} ${p.sector}`.toLowerCase();
+        const hay = `${p.code} ${p.name} ${p.investor || ''} ${p.projectType || ''} ${p.fundingSource || ''} ${p.policyDecisionNo || ''} ${p.decisionNo || ''} ${p.location} ${p.contractor} ${p.officer} ${p.sector}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -3495,7 +4714,7 @@ window.SAMPLE_PROJECTS = [];
 
   function renderMiniStepper(project) {
     return `
-      <div class="mini-stepper" title="Tiến trình 8 bước Đầu tư công">
+      <div class="mini-stepper" title="Tiến trình 10 bước Đầu tư công (Luật NSNN 59/2026/QH16)">
         ${(project.steps || [])
           .map((s) => {
             const cls = STEP_STATUS_META[s.status]?.pipe || '';
@@ -3523,7 +4742,7 @@ window.SAMPLE_PROJECTS = [];
               <thead>
                 <tr>
                   <th>Mã & Tên dự án</th>
-                  <th>Giai đoạn hiện tại (8 bước)</th>
+                  <th>Giai đoạn hiện tại (10 bước)</th>
                   <th class="text-right">TMĐT / KH vốn</th>
                   <th>Giải ngân ${APP_CONFIG.fiscalYear}</th>
                   <th>Khối lượng TC</th>
@@ -3545,10 +4764,10 @@ window.SAMPLE_PROJECTS = [];
                       <tr class="clickable-row" data-open-project="${p.id}">
                         <td class="proj-name-cell">
                           <div class="proj-name-main">${esc(p.name)}</div>
-                          <div class="proj-name-sub">${esc(p.code)} • ${esc(p.location)} • Phụ trách: ${esc(p.officer)}</div>
+                          <div class="proj-name-sub">Mã: <strong>${esc(p.code)}</strong> • CĐT: ${esc(p.investor || "Ban Quản lý phường")} • ${esc(p.fundingSource || "")}${p.projectType ? " • " + esc(p.projectType) : ""}</div>
                         </td>
                         <td>
-                          <div style="font-weight:600;font-size:12.5px;color:var(--slate-800)">Bước ${curStep}/8: ${esc(stepTpl.short)}</div>
+                          <div style="font-weight:600;font-size:12.5px;color:var(--slate-800)">Bước ${curStep}/10: ${esc(stepTpl.short)}</div>
                           ${renderMiniStepper(p)}
                         </td>
                         <td class="text-right tabular">
@@ -3607,7 +4826,7 @@ window.SAMPLE_PROJECTS = [];
                   </div>
                   <div>
                     <div class="project-card-title">${esc(p.name)}</div>
-                    <div class="project-card-meta">${esc(p.location)} • ${esc(p.sector)}</div>
+                    <div class="project-card-meta">${esc(p.investor || "Ban Quản lý phường")} • ${esc(p.fundingSource || "")}${p.projectType ? " • " + esc(p.projectType) : ""}</div>
                   </div>
                   <div class="project-card-metrics">
                     <div>
@@ -3621,7 +4840,7 @@ window.SAMPLE_PROJECTS = [];
                   </div>
                   <div>
                     <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px">
-                      <span>Bước ${curStep}/8: ${esc(stepTpl.short)}</span>
+                      <span>Bước ${curStep}/10: ${esc(stepTpl.short)}</span>
                       <span>Thi công: ${p.constructionPct || 0}%</span>
                     </div>
                     ${renderMiniStepper(p)}
@@ -3827,7 +5046,8 @@ window.SAMPLE_PROJECTS = [];
       <span class="badge badge-info">${esc(proj.code)}</span>
       <span class="badge ${stMeta.cls}">${stMeta.label}</span>
       <span class="badge badge-neutral">${esc(proj.sector)}</span>
-      <span class="badge badge-neutral">Bước ${curStep}/8</span>
+      ${proj.projectType ? `<span class="badge badge-teal">${esc(proj.projectType)}</span>` : ""}
+      <span class="badge badge-neutral">Bước ${curStep}/10</span>
     `;
     document.getElementById('detailProjectTitle').textContent = proj.name;
     document.getElementById('detailMeta').innerHTML = `
@@ -3872,7 +5092,7 @@ window.SAMPLE_PROJECTS = [];
 
       <div class="step-editor-list">
         ${STEP_TEMPLATES.map((tpl) => {
-          const s = proj.steps.find((x) => x.step === tpl.step);
+          const s = proj.steps.find((x) => x.step === tpl.step) || { step: tpl.step, status: 'chua_thuc_hien', planDate: '', actualDate: '', docRef: '', owner: '', note: '' };
           const meta = STEP_STATUS_META[s.status];
           const isHL = state.highlightedStep === tpl.step;
           return `
@@ -3883,6 +5103,7 @@ window.SAMPLE_PROJECTS = [];
                   <div>
                     <div>${esc(tpl.name)}</div>
                     <div style="font-size:11.5px;font-weight:400;color:var(--slate-500)">${esc(tpl.desc)}</div>
+                    ${tpl.tag ? `<span class="step-tag-pill ${tpl.tagType || ''}">${esc(tpl.tag)}</span>` : ''}
                   </div>
                 </div>
                 <span class="badge ${meta.cls}">${meta.label}</span>
@@ -3894,6 +5115,7 @@ window.SAMPLE_PROJECTS = [];
                     <option value="chua_thuc_hien" ${s.status === 'chua_thuc_hien' ? 'selected' : ''}>Chưa thực hiện</option>
                     <option value="dang_thuc_hien" ${s.status === 'dang_thuc_hien' ? 'selected' : ''}>Đang thực hiện</option>
                     <option value="hoan_thanh" ${s.status === 'hoan_thanh' ? 'selected' : ''}>Hoàn thành</option>
+                    <option value="mien_rut_gon" ${s.status === 'mien_rut_gon' ? 'selected' : ''}>Miễn / Gộp bước</option>
                     <option value="cham_tien_do" ${s.status === 'cham_tien_do' ? 'selected' : ''}>Chậm tiến độ</option>
                     <option value="vuong_mac" ${s.status === 'vuong_mac' ? 'selected' : ''}>Vướng mắc</option>
                   </select>
@@ -3922,6 +5144,11 @@ window.SAMPLE_PROJECTS = [];
             </div>
           `;
         }).join('')}
+      </div>
+
+      <div class="legal-footer-note">
+        <div><strong>* Lưu ý Luật NSNN 59/2026/QH16:</strong> Kiểm soát chặt chẽ mốc khóa sổ giải ngân <strong>31/01 năm sau</strong>, không để nợ đọng xây dựng cơ bản.</div>
+        <div><strong>* Từ 01/01/2027:</strong> Dự án nhóm C được xem xét cơ chế <strong>miễn/rút gọn</strong> bước phê duyệt chủ trương đầu tư (B3); công trình thiết kế 1 bước có thể gộp B5 vào B4.</div>
       </div>
     `;
 
@@ -3956,7 +5183,7 @@ window.SAMPLE_PROJECTS = [];
         if (field === 'status') {
           if (proj.steps.some((s) => s.status === 'vuong_mac')) proj.status = 'vuong_mac';
           else if (proj.steps.some((s) => s.status === 'cham_tien_do')) proj.status = 'cham_tien_do';
-          else if (proj.steps[6].status === 'hoan_thanh') proj.status = 'hoan_thanh';
+          else if (proj.steps.find((s) => s.step === 9)?.status === 'hoan_thanh') proj.status = 'hoan_thanh';
           else proj.status = 'dung_tien_do';
         }
 
@@ -4015,12 +5242,44 @@ window.SAMPLE_PROJECTS = [];
             <input type="number" name="yearPlan" step="0.1" value="${proj.yearPlan}" required />
           </div>
           <div class="form-group">
-            <label>Nguồn vốn</label>
-            <input type="text" name="fundingSource" value="${esc(proj.fundingSource)}" />
+            <label>Chủ đầu tư</label>
+            <input type="text" name="investor" value="${esc(proj.investor || 'Ban Quản lý phường')}" />
           </div>
           <div class="form-group">
-            <label>Số QĐ phê duyệt dự án / BCKTKT</label>
-            <input type="text" name="decisionNo" value="${esc(proj.decisionNo)}" />
+            <label>Nhóm dự án năm 2027</label>
+            <select name="projectType">
+              ${['Chuyển tiếp (KC 2026 → HT 2027)', 'Khởi công mới năm 2027', 'Thanh toán công trình quyết toán', 'Bổ sung từ nguồn chưa phân bổ']
+                .map((t) => `<option value="${t}" ${proj.projectType === t ? 'selected' : ''}>${t}</option>`)
+                .join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nguồn vốn ngân sách phường 2027</label>
+            <select name="fundingSource">
+              ${['Nguồn vốn cấp quyền sử dụng đất', 'Nguồn vốn đầu tư tập trung', 'Ngân sách tỉnh hỗ trợ mục tiêu', 'Nguồn tăng thu ngân sách phường']
+                .map((f) => `<option value="${f}" ${proj.fundingSource === f ? 'selected' : ''}>${f}</option>`)
+                .join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mức chi ĐTC 05 năm 2026–2030 (Triệu đồng)</label>
+            <input type="number" name="mediumTermPlan" step="0.01" value="${proj.mediumTermPlan || 0}" />
+          </div>
+          <div class="form-group">
+            <label>KH vốn năm 2026 (Triệu đồng)</label>
+            <input type="number" name="plan2026" step="0.01" value="${proj.plan2026 || 0}" />
+          </div>
+          <div class="form-group">
+            <label>QĐ phê duyệt chủ trương đầu tư</label>
+            <input type="text" name="policyDecisionNo" value="${esc(proj.policyDecisionNo || '')}" />
+          </div>
+          <div class="form-group">
+            <label>Quyết định đầu tư dự án / BCKTKT</label>
+            <input type="text" name="decisionNo" value="${esc(proj.decisionNo || '')}" />
+          </div>
+          <div class="form-group span-2">
+            <label>Điều kiện giao dự toán (Điều 60 Luật 59/2026/QH16)</label>
+            <input type="text" name="legalCondition" value="${esc(proj.legalCondition || '')}" />
           </div>
           <div class="form-group">
             <label>Chuyên viên / Cán bộ phụ trách</label>
@@ -4063,8 +5322,14 @@ window.SAMPLE_PROJECTS = [];
       proj.location = fd.get('location').trim();
       proj.totalBudget = Number(fd.get('totalBudget') || 0);
       proj.yearPlan = Number(fd.get('yearPlan') || 0);
-      proj.fundingSource = fd.get('fundingSource').trim();
-      proj.decisionNo = fd.get('decisionNo').trim();
+      proj.investor = (fd.get('investor') || '').trim();
+      proj.projectType = fd.get('projectType') || '';
+      proj.fundingSource = (fd.get('fundingSource') || '').trim();
+      proj.mediumTermPlan = Number(fd.get('mediumTermPlan') || 0);
+      proj.plan2026 = Number(fd.get('plan2026') || 0);
+      proj.policyDecisionNo = (fd.get('policyDecisionNo') || '').trim();
+      proj.decisionNo = (fd.get('decisionNo') || '').trim();
+      proj.legalCondition = (fd.get('legalCondition') || '').trim();
       proj.officer = fd.get('officer').trim();
       proj.contractor = fd.get('contractor').trim();
       proj.supervisor = fd.get('supervisor').trim();
@@ -4329,16 +5594,18 @@ window.SAMPLE_PROJECTS = [];
   // =======================================================================
   function exportCSV() {
     const headers = [
-      'Mã DA', 'Tên dự án', 'Lĩnh vực', 'Địa điểm', 'Nguồn vốn',
-      'Số QĐ phê duyệt', 'TMĐT (Triệu)', 'KH vốn năm (Triệu)',
-      'Đã giải ngân (Triệu)', 'Tỷ lệ giải ngân (%)', 'Khối lượng TC (%)',
-      'Bước hiện tại', 'Trạng thái', 'Cán bộ phụ trách', 'Nhà thầu thi công'
+      'Mã dự án', 'Danh mục dự án', 'Chủ đầu tư', 'Nhóm dự án 2027', 'Nguồn vốn',
+      'QĐ phê duyệt chủ trương ĐT', 'Quyết định đầu tư dự án', 'TMĐT (trđ)',
+      'Mức chi 05 năm 2026-2030 (trđ)', 'KH vốn 2026 (trđ)', 'Dự toán chi ĐTC 2027 (trđ)',
+      'Đã giải ngân 2027 (trđ)', 'Tỷ lệ giải ngân (%)', 'Khối lượng TC (%)',
+      'Bước hiện tại', 'Trạng thái', 'Điều kiện giao dự toán (Điều 60 Luật 59)'
     ];
     const rows = state.projects.map((p) => [
-      p.code, p.name, p.sector, p.location, p.fundingSource,
-      p.decisionNo, p.totalBudget, p.yearPlan,
+      p.code, p.name, p.investor || 'Ban Quản lý phường', p.projectType || '', p.fundingSource,
+      p.policyDecisionNo || '', p.decisionNo || '', p.totalBudget,
+      p.mediumTermPlan || 0, p.plan2026 || 0, p.yearPlan,
       getDisbursed(p), getDisbursePct(p), p.constructionPct || 0,
-      `Bước ${getCurrentStep(p)}/8`, PROJECT_STATUS_META[p.status].label, p.officer, p.contractor
+      `Bước ${getCurrentStep(p)}/10`, PROJECT_STATUS_META[p.status].label, p.legalCondition || ''
     ]);
 
     const csvLines = [headers, ...rows].map((row) =>
@@ -4410,7 +5677,7 @@ window.SAMPLE_PROJECTS = [];
                 <tr>
                   <td style="text-align:center">${idx + 1}</td>
                   <td><strong>${esc(p.name)}</strong><br/><small>${esc(p.location)} — ${esc(p.decisionNo)}</small></td>
-                  <td>Bước ${getCurrentStep(p)}/8 (${esc(STEP_TEMPLATES[getCurrentStep(p) - 1].short)})</td>
+                  <td>Bước ${getCurrentStep(p)}/10 (${esc(STEP_TEMPLATES[getCurrentStep(p) - 1].short)})</td>
                   <td style="text-align:right">${fmtMoney(p.totalBudget)}</td>
                   <td style="text-align:right">${fmtMoney(p.yearPlan)}</td>
                   <td style="text-align:right">${fmtMoney(d)}</td>
@@ -4453,12 +5720,12 @@ window.SAMPLE_PROJECTS = [];
         <tr><th>Đã giải ngân</th><td>${fmtMoney(getDisbursed(proj))} triệu đồng (${getDisbursePct(proj)}%)</td><th>Khối lượng TC</th><td>${proj.constructionPct || 0}%</td></tr>
         <tr><th>Nhà thầu thi công</th><td>${esc(proj.contractor)}</td><th>Cán bộ phụ trách</th><td>${esc(proj.officer)}</td></tr>
       </table>
-      <h4 style="margin:10px 0 6px">TIẾN ĐỘ 8 BƯỚC QUY TRÌNH ĐẦU TƯ CÔNG</h4>
+      <h4 style="margin:10px 0 6px">TIẾN ĐỘ 10 BƯỚC QUY TRÌNH ĐẦU TƯ CÔNG (LUẬT NSNN 59/2026/QH16)</h4>
       <table class="print-table">
         <thead><tr><th>Bước</th><th>Trạng thái</th><th>Số QĐ / Văn bản</th><th>Ngày KH</th><th>Ngày HT</th><th>Ghi chú</th></tr></thead>
         <tbody>
           ${STEP_TEMPLATES.map((tpl) => {
-            const s = proj.steps.find((x) => x.step === tpl.step);
+            const s = proj.steps.find((x) => x.step === tpl.step) || { step: tpl.step, status: 'chua_thuc_hien', planDate: '', actualDate: '', docRef: '', owner: '', note: '' };
             return `<tr><td>${esc(tpl.name)}</td><td>${STEP_STATUS_META[s.status].label}</td><td>${esc(s.docRef)}</td><td>${fmtDate(s.planDate)}</td><td>${fmtDate(s.actualDate)}</td><td>${esc(s.note)}</td></tr>`;
           }).join('')}
         </tbody>
@@ -4491,6 +5758,7 @@ window.SAMPLE_PROJECTS = [];
     document.getElementById('pageTitle').textContent = titles[viewName][0];
     document.getElementById('pageSubtitle').textContent = titles[viewName][1];
     document.getElementById('sidebar').classList.remove('open');
+    const sbBg = document.getElementById('sidebarBackdrop'); if (sbBg) sbBg.hidden = true;
   }
 
   function bindEvents() {
@@ -4502,10 +5770,24 @@ window.SAMPLE_PROJECTS = [];
       btn.addEventListener('click', () => switchView(btn.dataset.goto));
     });
 
-    // Mobile menu
+    // Mobile menu drawer + backdrop
+    const sidebarEl = document.getElementById('sidebar');
+    const sidebarBackdropEl = document.getElementById('sidebarBackdrop');
+    const closeMobileSidebar = () => {
+      sidebarEl.classList.remove('open');
+      if (sidebarBackdropEl) sidebarBackdropEl.hidden = true;
+    };
+    const openMobileSidebar = () => {
+      sidebarEl.classList.add('open');
+      if (sidebarBackdropEl) sidebarBackdropEl.hidden = false;
+    };
     document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('open');
+      if (sidebarEl.classList.contains('open')) closeMobileSidebar();
+      else openMobileSidebar();
     });
+    const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+    if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeMobileSidebar);
+    if (sidebarBackdropEl) sidebarBackdropEl.addEventListener('click', closeMobileSidebar);
 
     // Role switcher
     const roleSelect = document.getElementById('roleSelect');
@@ -4525,9 +5807,11 @@ window.SAMPLE_PROJECTS = [];
     });
 
     // Filters
-    ['filterStatus', 'filterSector', 'filterStep', 'sortProjects'].forEach((id) => {
+    ['filterStatus', 'filterSource', 'filterType', 'filterSector', 'filterStep', 'sortProjects'].forEach((id) => {
       document.getElementById(id).addEventListener('change', (e) => {
         if (id === 'filterStatus') state.filterStatus = e.target.value;
+        if (id === 'filterSource') state.filterSource = e.target.value;
+        if (id === 'filterType') state.filterType = e.target.value;
         if (id === 'filterSector') state.filterSector = e.target.value;
         if (id === 'filterStep') state.filterStep = e.target.value;
         if (id === 'sortProjects') state.sortBy = e.target.value;
@@ -4626,14 +5910,21 @@ window.SAMPLE_PROJECTS = [];
         id: 'proj-' + Date.now(),
         code: document.getElementById('newCode').value.trim(),
         name: document.getElementById('newName').value.trim(),
+        investor: document.getElementById('newInvestor').value.trim() || 'Ban Quản lý phường',
+        projectType: document.getElementById('newProjectType').value,
         sector: document.getElementById('newSector').value,
         location: document.getElementById('newLocation').value.trim(),
         fundingSource: document.getElementById('newFundingSource').value,
         totalBudget: Number(document.getElementById('newTotalBudget').value || 0),
+        prevDisbursed2025: 0,
+        mediumTermPlan: Number(document.getElementById('newMediumTermPlan').value || 0),
+        plan2026: Number(document.getElementById('newPlan2026').value || 0),
         yearPlan: Number(document.getElementById('newYearPlan').value || 0),
         constructionPct: 0,
         status: 'dung_tien_do',
+        policyDecisionNo: document.getElementById('newPolicyDecisionNo').value.trim(),
         decisionNo: decisionNo || 'Đang hoàn thiện số QĐ',
+        legalCondition: document.getElementById('newLegalCondition').value.trim(),
         officer: document.getElementById('newOfficer').value.trim(),
         contractor: document.getElementById('newContractor').value.trim() || 'Chưa lựa chọn',
         supervisor: document.getElementById('newSupervisor').value.trim() || 'Chưa lựa chọn',
@@ -4704,7 +5995,7 @@ window.SAMPLE_PROJECTS = [];
         try {
           const data = JSON.parse(reader.result);
           if (!Array.isArray(data)) throw new Error('File không đúng định dạng danh sách dự án.');
-          state.projects = data;
+          state.projects = data.map(normalizeProjectSteps);
           saveState();
           renderAll();
           showToast(`Đã nhập thành công ${data.length} dự án từ file .json`);
@@ -4717,31 +6008,13 @@ window.SAMPLE_PROJECTS = [];
     });
 
     document.getElementById('btnResetDemo').addEventListener('click', () => {
-      if (!confirm('Xóa trống toàn bộ danh sách dự án hiện tại? Hành động này sẽ đồng bộ lên Google Sheets nếu đang bật đồng bộ.')) return;
-      state.projects = [];
+      if (!confirm('Khôi phục danh mục chính thức năm 2027 từ Phụ lục 2_Danh_muc_2027 (5 khoản mục / 29.000 trđ)?')) return;
+      state.projects = JSON.parse(JSON.stringify(window.SAMPLE_PROJECTS));
       saveState();
       renderAll();
-      showToast('Đã xóa trống toàn bộ danh sách dự án', 'info');
+      showToast('Đã khôi phục danh mục chính thức năm 2027', 'info');
     });
 
-
-    // Subtle 3D interactive tilt for KPI cards & Project cards
-    document.addEventListener('mousemove', (e) => {
-      const card = e.target.closest('.kpi-card, .project-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      const rotX = (-y * 6).toFixed(2);
-      const rotY = (x * 6).toFixed(2);
-      card.style.transform = `perspective(800px) translateY(-4px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-    });
-    document.addEventListener('mouseout', (e) => {
-      const card = e.target.closest('.kpi-card, .project-card');
-      if (!card) return;
-      if (e.relatedTarget && card.contains(e.relatedTarget)) return;
-      card.style.transform = '';
-    });
 
     // Cloud Sync Modal & Listeners
     const syncBackdrop = document.getElementById('syncModalBackdrop');
@@ -4824,6 +6097,8 @@ window.SAMPLE_PROJECTS = [];
   // INIT
   loadState();
   bindEvents();
+  document.getElementById('viewModeTable')?.classList.toggle('active', state.viewMode === 'table');
+  document.getElementById('viewModeCards')?.classList.toggle('active', state.viewMode === 'cards');
   renderAll();
   startCloudSyncLoop();
 })();
