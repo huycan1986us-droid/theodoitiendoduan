@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hệ thống Theo dõi Dự án & Giải ngân Đầu tư công — UBND Phường Quy Nhơn Đông</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b91c1c' stroke='%23facc15' stroke-width='4'/%3E%3Cpolygon points='32,12 37.8,24.6 51.6,26.1 41.2,35.4 44.1,49 32,42 19.9,49 22.8,35.4 12.4,26.1 26.2,24.6' fill='%23facc15'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -546,15 +547,20 @@ body {
 /* DASHBOARD GRIDS */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1.7fr 1fr;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 18px;
   margin-bottom: 20px;
 }
 
 .dashboard-bottom-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 18px;
+}
+
+.dashboard-grid > *,
+.dashboard-bottom-grid > * {
+  min-width: 0;
 }
 
 .chart-legend {
@@ -604,6 +610,7 @@ body {
   align-items: baseline;
   gap: 12px;
   margin-bottom: 5px;
+  min-width: 0;
 }
 
 .bar-row-name {
@@ -613,6 +620,8 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .bar-row-nums {
@@ -620,6 +629,7 @@ body {
   font-weight: 600;
   color: var(--slate-600);
   white-space: nowrap;
+  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
@@ -890,10 +900,10 @@ body {
 
 .data-table th {
   text-align: left;
-  padding: 11px 12px;
+  padding: 10px 10px;
   background: var(--slate-50);
   color: var(--slate-600);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -902,7 +912,7 @@ body {
 }
 
 .data-table td {
-  padding: 13px 12px;
+  padding: 11px 10px;
   border-bottom: 1px solid var(--slate-100);
   vertical-align: middle;
 }
@@ -920,7 +930,7 @@ body {
 }
 
 .data-table tfoot td {
-  padding: 13px 12px;
+  padding: 11px 10px;
   background: var(--slate-50);
   font-weight: 700;
   border-top: 2px solid var(--slate-200);
@@ -930,7 +940,30 @@ body {
 .text-center { text-align: center !important; }
 
 .proj-name-cell {
-  max-width: 310px;
+  min-width: 190px;
+  max-width: 260px;
+}
+
+#projectsContainer .data-table th,
+#projectsContainer .data-table td {
+  padding: 10px 8px;
+  font-size: 12.5px;
+}
+
+#projectsContainer .data-table th {
+  font-size: 10.5px;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+#projectsContainer .progress-wrap {
+  min-width: 78px;
+}
+
+#projectsContainer .btn-sm {
+  white-space: nowrap;
+  padding: 5px 10px;
+  font-size: 12px;
 }
 
 .proj-name-main {
@@ -1090,18 +1123,22 @@ body {
 .filter-pills {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
 }
 
 .pill {
   border: 1px solid var(--slate-200);
   background: #ffffff;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--slate-600);
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pill.active {
@@ -1329,24 +1366,29 @@ body {
 /* DRAWER TABS */
 .drawer-tabs {
   display: flex;
-  gap: 4px;
-  padding: 0 24px;
+  gap: 2px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--slate-200);
   background: #ffffff;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.drawer-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .drawer-tab {
   border: none;
   background: transparent;
-  padding: 12px 14px;
+  padding: 11px 10px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--slate-500);
   cursor: pointer;
   border-bottom: 2.5px solid transparent;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .drawer-tab:hover {
@@ -1862,7 +1904,7 @@ h1, h2, h3, .page-title, .card-title, .drawer-title {
 }
 
 .sidebar-brand {
-  padding: 20px 18px 18px;
+  padding: 14px 16px 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -1871,15 +1913,22 @@ h1, h2, h3, .page-title, .card-title, .drawer-title {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(250, 204, 21, 0.32);
 }
 
+.sidebar-nav {
+  padding: 8px 10px;
+  gap: 2px;
+}
+
 .nav-group-label {
   color: #64748b;
   letter-spacing: 0.09em;
+  padding: 8px 10px 4px;
 }
 
 .nav-item {
   border-radius: 10px;
-  padding: 10px 12px;
+  padding: 7px 11px;
   color: #cbd5e1;
+  font-size: 13px;
   transition: background 0.18s var(--ease-pro), color 0.18s var(--ease-pro), box-shadow 0.18s var(--ease-pro);
 }
 
@@ -1895,11 +1944,16 @@ h1, h2, h3, .page-title, .card-title, .drawer-title {
   box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
+.sidebar-footer {
+  padding: 10px 10px 12px;
+}
+
 .role-card {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  padding: 11px 12px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
 }
 
 /* Frosted Glass Sticky Topbar */
@@ -2707,12 +2761,23 @@ html, body {
 
 /* Collapse sidebar into slide-out drawer on tablets & phones (<= 1024px) */
 @media (max-width: 1024px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
   .sidebar {
-    transform: translateX(-100%);
+    transform: translateX(-110%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
     width: min(290px, 84vw);
+    transition: transform 0.25s ease, visibility 0.25s ease;
   }
   .sidebar.open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: 8px 0 32px rgba(10, 25, 47, 0.35);
   }
   .sidebar-close-btn {
     display: inline-flex;
@@ -3221,28 +3286,28 @@ html, body {
         <section class="view-section" id="view-projects">
           <div class="filter-bar card">
             <div class="filter-controls">
-              <select id="filterStatus" class="input-select">
+              <select id="filterStatus" class="input-select" aria-label="Lọc theo trạng thái dự án">
                 <option value="all">Tất cả trạng thái</option>
                 <option value="dung_tien_do">Đúng tiến độ</option>
                 <option value="cham_tien_do">Chậm tiến độ</option>
                 <option value="vuong_mac">Có vướng mắc</option>
                 <option value="hoan_thanh">Đã hoàn thành</option>
               </select>
-              <select id="filterSource" class="input-select">
+              <select id="filterSource" class="input-select" aria-label="Lọc theo nguồn vốn 2027">
                 <option value="all">Tất cả nguồn vốn 2027</option>
                 <option value="Nguồn vốn cấp quyền sử dụng đất">Nguồn cấp quyền SDĐ</option>
                 <option value="Nguồn vốn đầu tư tập trung">Nguồn đầu tư tập trung</option>
                 <option value="Ngân sách tỉnh hỗ trợ mục tiêu">NS tỉnh hỗ trợ mục tiêu</option>
                 <option value="Nguồn tăng thu ngân sách phường">Tăng thu NS phường</option>
               </select>
-              <select id="filterType" class="input-select">
+              <select id="filterType" class="input-select" aria-label="Lọc theo nhóm dự án">
                 <option value="all">Tất cả nhóm dự án</option>
                 <option value="Chuyển tiếp (KC 2026 → HT 2027)">Chuyển tiếp (KC 2026 → HT 2027)</option>
                 <option value="Khởi công mới năm 2027">Khởi công mới năm 2027</option>
                 <option value="Thanh toán công trình quyết toán">Thanh toán công trình quyết toán</option>
                 <option value="Bổ sung từ nguồn chưa phân bổ">Bổ sung từ nguồn chưa phân bổ</option>
               </select>
-              <select id="filterSector" class="input-select">
+              <select id="filterSector" class="input-select" aria-label="Lọc theo lĩnh vực đầu tư">
                 <option value="all">Tất cả lĩnh vực</option>
                 <option value="Giao thông - Hạ tầng">Giao thông - Hạ tầng</option>
                 <option value="Giáo dục">Giáo dục</option>
@@ -3251,7 +3316,7 @@ html, body {
                 <option value="Chỉnh trang đô thị">Chỉnh trang đô thị</option>
                 <option value="Hành chính công">Hành chính công</option>
               </select>
-              <select id="filterStep" class="input-select">
+              <select id="filterStep" class="input-select" aria-label="Lọc theo bước quy trình">
                 <option value="all">Tất cả bước (1–10)</option>
                 <option value="1">B1: Giao nhiệm vụ & Chuẩn bị hồ sơ</option>
                 <option value="2">B2: Thẩm định nguồn vốn & Cân đối vốn</option>
@@ -3264,7 +3329,7 @@ html, body {
                 <option value="9">B9: Nghiệm thu hoàn thành & Bàn giao SD</option>
                 <option value="10">B10: Quyết toán vốn ĐT dự án hoàn thành</option>
               </select>
-              <select id="sortProjects" class="input-select">
+              <select id="sortProjects" class="input-select" aria-label="Sắp xếp danh sách dự án">
                 <option value="priority">Sắp xếp: Ưu tiên cảnh báo</option>
                 <option value="budget_desc">Tổng mức ĐT: Cao → Thấp</option>
                 <option value="disburse_asc">Tỷ lệ giải ngân: Thấp → Cao</option>
@@ -3395,7 +3460,7 @@ html, body {
             </select>
           </div>
           <div class="form-group">
-            <label for="newLocation">Địa điểm thực hiện (Khu phố)</label>
+            <label for="newLocation">Địa điểm thực hiện (Khu phố) <span class="req">*</span></label>
             <input type="text" id="newLocation" placeholder="VD: Khu phố 2, phường Quy Nhơn Đông" required />
           </div>
           <div class="form-group">
@@ -3449,7 +3514,7 @@ html, body {
             <input type="text" id="newLegalCondition" placeholder="VD: Đã có quyết định đầu tư; đủ điều kiện giao dự toán 2027 (điểm b khoản 2 Điều 60)" />
           </div>
           <div class="form-group">
-            <label for="newOfficer">Chuyên viên / Cán bộ phụ trách</label>
+            <label for="newOfficer">Chuyên viên / Cán bộ phụ trách <span class="req">*</span></label>
             <input type="text" id="newOfficer" placeholder="VD: Nguyễn Văn Minh (ĐC-XD)" required />
           </div>
           <div class="form-group">
@@ -3461,11 +3526,11 @@ html, body {
             <input type="text" id="newSupervisor" placeholder="Để trống nếu chưa chọn" />
           </div>
           <div class="form-group">
-            <label for="newStartDate">Ngày bắt đầu / phê duyệt</label>
+            <label for="newStartDate">Ngày bắt đầu / phê duyệt <span class="req">*</span></label>
             <input type="date" id="newStartDate" required />
           </div>
           <div class="form-group">
-            <label for="newEndDate">Dự kiến hoàn thành</label>
+            <label for="newEndDate">Dự kiến hoàn thành <span class="req">*</span></label>
             <input type="date" id="newEndDate" required />
           </div>
           <div class="form-group span-2">
@@ -3483,7 +3548,7 @@ html, body {
 
   <!-- QUICK DISBURSEMENT MODAL -->
   <div class="modal-backdrop" id="quickDisburseBackdrop" hidden>
-    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm" style="width: min(540px, 100%);" role="dialog" aria-modal="true" aria-label="Nhập đợt giải ngân mới">
       <div class="modal-header">
         <div>
           <h2>Nhập đợt giải ngân mới</h2>
@@ -4226,7 +4291,7 @@ window.SAMPLE_PROJECTS = [
 
   function fmtMoney(millions) {
     const val = Number(millions || 0);
-    return val.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+    return val.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
   }
 
   function fmtBillion(millions) {
@@ -4366,7 +4431,10 @@ window.SAMPLE_PROJECTS = [
     const disbursePct = totalPlan > 0 ? Math.round((totalDisbursed / totalPlan) * 1000) / 10 : 0;
 
     const completedCount = state.projects.filter((p) => p.status === 'hoan_thanh').length;
-    const alertCount = state.projects.filter((p) => p.status === 'cham_tien_do' || p.status === 'vuong_mac' || getOpenIssuesCount(p) > 0).length;
+    const alerts = state.projects.filter(
+      (p) => p.status === 'vuong_mac' || p.status === 'cham_tien_do' || getOpenIssuesCount(p) > 0 || (getDisbursePct(p) < 35 && getCurrentStep(p) >= 6)
+    );
+    const alertCount = alerts.length;
 
     // 4 KPI Cards (UI/UX Pro Max: crisp SVG icon medallions & clear hierarchy)
     document.getElementById('kpiGrid').innerHTML = `
@@ -4423,7 +4491,7 @@ window.SAMPLE_PROJECTS = [
         </div>
         <div class="kpi-value" style="color:${alertCount > 0 ? 'var(--crimson)' : 'var(--emerald)'}">${alertCount}</div>
         <div class="kpi-sub">
-          <span>${alertCount > 0 ? 'Chậm tiến độ hoặc vướng GPMB/thủ tục' : 'Tất cả dự án đang đúng tiến độ'}</span>
+          <span>${alertCount > 0 ? 'Chậm tiến độ, giải ngân thấp hoặc vướng mắc' : 'Tất cả dự án đang đúng tiến độ'}</span>
         </div>
       </div>
     `;
@@ -4636,10 +4704,7 @@ window.SAMPLE_PROJECTS = [
       });
     });
 
-    // Alerts list
-    const alerts = state.projects.filter(
-      (p) => p.status === 'vuong_mac' || p.status === 'cham_tien_do' || getOpenIssuesCount(p) > 0 || (getDisbursePct(p) < 35 && getCurrentStep(p) >= 6)
-    );
+    // Alerts list (reuses `alerts` computed above for KPI parity)
     document.getElementById('alertList').innerHTML =
       alerts.length === 0
         ? '<div class="empty-state">Không có dự án nào gặp vướng mắc hoặc chậm tiến độ.</div>'
@@ -4742,10 +4807,10 @@ window.SAMPLE_PROJECTS = [
               <thead>
                 <tr>
                   <th>Mã & Tên dự án</th>
-                  <th>Giai đoạn hiện tại (10 bước)</th>
+                  <th>Giai đoạn (10 bước)</th>
                   <th class="text-right">TMĐT / KH vốn</th>
                   <th>Giải ngân ${APP_CONFIG.fiscalYear}</th>
-                  <th>Khối lượng TC</th>
+                  <th>Thi công</th>
                   <th>Trạng thái</th>
                   <th class="text-center">Thao tác</th>
                 </tr>
@@ -4797,7 +4862,7 @@ window.SAMPLE_PROJECTS = [
                           ${openIssues > 0 ? `<div style="margin-top:4px"><span class="badge badge-warning">${openIssues} vướng mắc</span></div>` : ''}
                         </td>
                         <td class="text-center">
-                          <button class="btn btn-outline btn-sm" data-open-project="${p.id}">Chi tiết / Sửa</button>
+                          <button class="btn btn-outline btn-sm" data-open-project="${p.id}" title="Xem chi tiết / chỉnh sửa dự án">Chi tiết</button>
                         </td>
                       </tr>
                     `;
@@ -4986,7 +5051,41 @@ window.SAMPLE_PROJECTS = [
     });
     items.sort((a, b) => (b.issue.date || '').localeCompare(a.issue.date || ''));
 
+    const attentionProjects = state.projects.filter(
+      (p) => (p.status === 'cham_tien_do' || p.status === 'vuong_mac' || (getDisbursePct(p) < 35 && getCurrentStep(p) >= 6)) && getOpenIssuesCount(p) === 0
+    );
+
     if (items.length === 0) {
+      if (state.issueFilter !== 'resolved' && attentionProjects.length > 0) {
+        board.innerHTML = `
+          <div class="empty-state" style="padding:18px 16px 10px">Hiện chưa có phản ánh vướng mắc / bút phê nào được ghi nhận. Dưới đây là <strong>${attentionProjects.length}</strong> dự án cần Chủ tịch lưu ý theo dõi tiến độ & giải ngân:</div>
+          ${attentionProjects
+            .map((project) => {
+              const pct = getDisbursePct(project);
+              const reason = project.status === 'cham_tien_do'
+                ? `Đang chậm tiến độ tại Bước ${getCurrentStep(project)} — Giải ngân mới đạt ${pct}%.`
+                : `Đang ở Bước ${getCurrentStep(project)}/10 nhưng tỷ lệ giải ngân còn thấp (${pct}%), cần đôn đốc hồ sơ thanh toán.`;
+              return `
+                <div class="directive-card open">
+                  <div class="directive-head">
+                    <div>
+                      <button class="directive-proj-link" data-open-project="${project.id}" data-open-tab="issues">
+                        ${esc(project.code)} — ${esc(project.name)} ↗
+                      </button>
+                      <div style="font-size:12px;color:var(--slate-500);margin-top:2px">
+                        Bước ${getCurrentStep(project)}/10 • Phụ trách: <strong>${esc(project.officer || 'Chưa phân công')}</strong>
+                      </div>
+                    </div>
+                    <span class="badge ${PROJECT_STATUS_META[project.status].cls}">${PROJECT_STATUS_META[project.status].label}</span>
+                  </div>
+                  <div class="directive-body"><strong>Cảnh báo tiến độ:</strong> ${esc(reason)}</div>
+                </div>
+              `;
+            })
+            .join('')}
+        `;
+        return;
+      }
       board.innerHTML = `<div class="empty-state">Không có vướng mắc nào trong mục này.</div>`;
       return;
     }
@@ -5953,7 +6052,13 @@ window.SAMPLE_PROJECTS = [
         return;
       }
       const sel = document.getElementById('qdProject');
-      sel.innerHTML = state.projects.map((p) => `<option value="${p.id}">${esc(p.code)} — ${esc(p.name)}</option>`).join('');
+      sel.innerHTML = state.projects
+        .map((p) => {
+          const full = `${p.code} — ${p.name}`;
+          const label = full.length > 68 ? full.slice(0, 68).replace(/\s+\S*$/, '') + '…' : full;
+          return `<option value="${p.id}" title="${esc(full)}">${esc(label)}</option>`;
+        })
+        .join('');
       document.getElementById('qdDate').value = todayISO();
       qdBackdrop.hidden = false;
     });
