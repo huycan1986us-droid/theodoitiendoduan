@@ -24,7 +24,9 @@
     issueFilter: 'open',
     selectedProjectId: null,
     selectedTab: 'steps',
-    highlightedStep: null
+    highlightedStep: null,
+    members: [],
+    memberFilter: 'all'
   };
 
   // =======================================================================
@@ -183,6 +185,12 @@
     if (delBtn) delBtn.hidden = !canDo('deleteProject');
     const qdBtn = document.getElementById('btnQuickDisburse');
     if (qdBtn) qdBtn.hidden = !canDo('editDisbursement');
+    const navMembers = document.getElementById('navMembers');
+    const canManage = Boolean(authState.token && authState.role === 'chutich');
+    if (navMembers) navMembers.hidden = !canManage;
+    if (!canManage && state.currentView === 'members' && typeof switchView === 'function') {
+      switchView('dashboard');
+    }
   }
 
   function openLoginModal(errText = '') {
@@ -561,6 +569,7 @@
     renderProjectsView();
     renderDisbursementView();
     renderDirectivesView();
+    renderMembersView();
     if (state.selectedProjectId) {
       const proj = state.projects.find((p) => p.id === state.selectedProjectId);
       if (proj) renderProjectDetail(proj);
@@ -574,6 +583,130 @@
     const issueBadge = document.getElementById('navIssueCount');
     issueBadge.textContent = openIssues;
     issueBadge.style.display = openIssues > 0 ? 'inline-block' : 'none';
+    const memberBadge = document.getElementById('navMemberCount');
+    if (memberBadge) {
+      const pendingCount = (state.members || []).filter((m) => m.role === 'viewer').length;
+      memberBadge.textContent = pendingCount;
+      memberBadge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+    }
+  }
+
+  function renderMembersView() {
+    const summaryEl = document.getElementById('membersSummary');
+    const tableEl = document.getElementById('membersTable');
+    if (!summaryEl || !tableEl) return;
+
+    const all = (state.members || []).slice().sort((a, b) => {
+      if (a.role === 'viewer' && b.role !== 'viewer') return -1;
+      if (b.role === 'viewer' && a.role !== 'viewer') return 1;
+      return String(a.email || '').localeCompare(String(b.email || ''));
+    });
+
+    const pendingCount = all.filter((m) => m.role === 'viewer').length;
+    const adminCount = all.filter((m) => m.role === 'chutich').length;
+    const approvedCount = all.length - pendingCount;
+
+    summaryEl.innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Tổng số thành viên</div>
+        <div class="kpi-value">${all.length}</div>
+        <div class="kpi-sub"><span>Tài khoản đã đăng nhập hệ thống</span></div>
+      </div>
+      <div class="kpi-card ${pendingCount > 0 ? 'kpi-amber' : ''}">
+        <div class="kpi-label">Đang chờ cấp quyền</div>
+        <div class="kpi-value" style="color:${pendingCount > 0 ? 'var(--amber)' : 'var(--slate-800)'}">${pendingCount}</div>
+        <div class="kpi-sub"><span>Mặc định chỉ có quyền xem</span></div>
+      </div>
+      <div class="kpi-card kpi-emerald">
+        <div class="kpi-label">Đã cấp quyền thao tác</div>
+        <div class="kpi-value" style="color:var(--emerald)">${approvedCount}</div>
+        <div class="kpi-sub"><span>Chuyên viên, Kế toán, Nhà thầu, Chủ tịch</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Quản trị viên (Chủ tịch)</div>
+        <div class="kpi-value">${adminCount}</div>
+        <div class="kpi-sub"><span>Toàn quyền điều hành &amp; phân quyền</span></div>
+      </div>
+    `;
+
+    const filtered = all.filter((m) => {
+      if (state.memberFilter === 'viewer') return m.role === 'viewer';
+      if (state.memberFilter === 'approved') return m.role !== 'viewer';
+      return true;
+    });
+
+    const roleBadgeCls = {
+      viewer: 'badge-info',
+      nhathau: 'badge-warning',
+      ketoan: 'badge-success',
+      chuyenvien: 'badge-info',
+      chutich: 'badge-danger'
+    };
+
+    if (filtered.length === 0) {
+      tableEl.innerHTML = `
+        <tbody>
+          <tr><td class="empty-state">Chưa có thành viên nào trong mục này.</td></tr>
+        </tbody>
+      `;
+      return;
+    }
+
+    const myUid = window.firebaseBackend?.getCurrentUser?.()?.uid || '';
+    tableEl.innerHTML = `
+      <thead>
+        <tr>
+          <th>Họ và tên</th>
+          <th>Email đăng nhập</th>
+          <th>Vai trò hiện tại</th>
+          <th>Cấp / Đổi vai trò</th>
+          <th>Cập nhật lúc</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered
+          .map((m) => {
+            const isMe = m.uid === myUid;
+            const roleLabel = ROLES[m.role]?.label || m.role;
+            const badgeCls = roleBadgeCls[m.role] || 'badge-info';
+            const updatedLabel = m.updatedAt ? String(m.updatedAt).slice(0, 16).replace('T', ' ') : '—';
+            return `
+              <tr>
+                <td><strong>${esc(m.displayName || '—')}</strong>${isMe ? ' <span class="badge badge-info">Bạn</span>' : ''}</td>
+                <td>${esc(m.email || '—')}</td>
+                <td><span class="badge ${badgeCls}">${esc(roleLabel)}</span></td>
+                <td>
+                  <select class="input-select member-role-select" data-member-uid="${esc(m.uid)}" aria-label="Cấp quyền cho ${esc(m.email || m.displayName)}" ${isMe ? 'disabled title="Không thể tự hạ quyền tài khoản quản trị hiện tại"' : ''}>
+                    <option value="viewer" ${m.role === 'viewer' ? 'selected' : ''}>Chờ cấp quyền (Chỉ xem)</option>
+                    <option value="nhathau" ${m.role === 'nhathau' ? 'selected' : ''}>Ban QLDA / Nhà thầu &amp; TVGS</option>
+                    <option value="ketoan" ${m.role === 'ketoan' ? 'selected' : ''}>Kế toán / Tài chính phường</option>
+                    <option value="chuyenvien" ${m.role === 'chuyenvien' ? 'selected' : ''}>Chuyên viên ĐTC / ĐC-XD</option>
+                    <option value="chutich" ${m.role === 'chutich' ? 'selected' : ''}>Chủ tịch UBND phường</option>
+                  </select>
+                </td>
+                <td class="tabular" style="font-size:12px;color:var(--slate-500)">${esc(updatedLabel)}</td>
+              </tr>
+            `;
+          })
+          .join('')}
+      </tbody>
+    `;
+
+    tableEl.querySelectorAll('.member-role-select').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const uid = sel.dataset.memberUid;
+        const newRole = sel.value;
+        sel.disabled = true;
+        try {
+          await window.firebaseBackend.updateUserRole(uid, newRole);
+          showToast(`Đã cập nhật vai trò: ${ROLES[newRole]?.label || newRole}`);
+        } catch (err) {
+          showToast('Không thể cập nhật vai trò. Vui lòng thử lại.', 'warning');
+        } finally {
+          sel.disabled = false;
+        }
+      });
+    });
   }
 
   // =======================================================================
@@ -2151,6 +2284,10 @@
   // EVENT BINDINGS
   // =======================================================================
   function switchView(viewName) {
+    if (viewName === 'members' && !(authState.token && authState.role === 'chutich')) {
+      showToast('Chỉ Chủ tịch UBND phường mới có quyền truy cập mục quản lý thành viên.', 'warning');
+      viewName = 'dashboard';
+    }
     state.currentView = viewName;
     document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.view === viewName);
@@ -2162,7 +2299,8 @@
       dashboard: ['Tổng quan điều hành Đầu tư công', `Địa bàn ${APP_CONFIG.locality} — Kế hoạch năm ${APP_CONFIG.fiscalYear}`],
       projects: ['Danh mục dự án Đầu tư công', 'Theo dõi chi tiết từ QĐ phê duyệt đến nghiệm thu, quyết toán'],
       disbursement: ['Tiến độ giải ngân qua Kho bạc Nhà nước', `Tổng hợp tạm ứng, thanh toán khối lượng năm ${APP_CONFIG.fiscalYear}`],
-      directives: ['Vướng mắc & Bút phê chỉ đạo của Chủ tịch', 'Phối hợp tháo gỡ khó khăn GPMB, thủ tục và thi công']
+      directives: ['Vướng mắc & Bút phê chỉ đạo của Chủ tịch', 'Phối hợp tháo gỡ khó khăn GPMB, thủ tục và thi công'],
+      members: ['Quản lý thành viên & Phân quyền', 'Duyệt tài khoản mới đăng nhập và cấp vai trò thao tác trên hệ thống']
     };
     document.getElementById('pageTitle').textContent = titles[viewName][0];
     document.getElementById('pageSubtitle').textContent = titles[viewName][1];
@@ -2251,6 +2389,13 @@
       state.issueFilter = btn.dataset.issueFilter;
       document.querySelectorAll('#issueFilterPills .pill').forEach((p) => p.classList.toggle('active', p === btn));
       renderDirectivesView();
+    });
+    document.getElementById('memberFilterPills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-member-filter]');
+      if (!btn) return;
+      state.memberFilter = btn.dataset.memberFilter;
+      document.querySelectorAll('#memberFilterPills .pill').forEach((p) => p.classList.toggle('active', p === btn));
+      renderMembersView();
     });
 
     // Delegated clicks to open project detail
@@ -2612,6 +2757,11 @@
           updateSyncUI();
           renderAll();
         }
+      },
+      onUsers: (users) => {
+        state.members = Array.isArray(users) ? users : [];
+        updateSidebarBadges();
+        renderMembersView();
       },
       onError: () => {
         syncState.status = 'error';

@@ -119,6 +119,11 @@
           <span>Vướng mắc & Chỉ đạo</span>
           <span class="nav-badge badge-danger" id="navIssueCount">0</span>
         </button>
+        <button class="nav-item" data-view="members" id="navMembers" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Thành viên &amp; Phân quyền</span>
+          <span class="nav-badge" id="navMemberCount" style="display:none">0</span>
+        </button>
 
         <div class="nav-group-label">DỮ LIỆU & BÁO CÁO</div>
         <button class="nav-item" id="btnPrintReport">
@@ -372,6 +377,73 @@
               </div>
             </div>
             <div id="directivesBoard" class="directives-board"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: MEMBERS & PERMISSIONS (ADMIN ONLY) -->
+        <section class="view-section" id="view-members">
+          <div class="kpi-grid" id="membersSummary"></div>
+
+          <div class="card" style="margin-bottom: 18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Danh sách thành viên &amp; Cấp quyền thao tác</h2>
+                <p class="card-desc">Người dùng mới đăng nhập bằng Google mặc định chỉ có quyền xem. Chủ tịch UBND phường chọn vai trò tương ứng để cấp quyền.</p>
+              </div>
+              <div class="filter-pills" id="memberFilterPills">
+                <button class="pill active" data-member-filter="all">Tất cả</button>
+                <button class="pill" data-member-filter="viewer">Chờ cấp quyền</button>
+                <button class="pill" data-member-filter="approved">Đã cấp quyền</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="membersTable"></table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" style="margin-bottom: 10px;">
+              <div>
+                <h2 class="card-title">Bảng mô tả quyền hạn theo từng vai trò</h2>
+                <p class="card-desc">Áp dụng tự động và kiểm soát chặt chẽ ngay trên hệ thống cho mọi tài khoản đã đăng nhập</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vai trò</th>
+                    <th>Xem dữ liệu</th>
+                    <th>Cập nhật % thi công &amp; báo vướng mắc</th>
+                    <th>Giải ngân &amp; chứng từ KBNN</th>
+                    <th>Thêm/sửa dự án &amp; 10 bước</th>
+                    <th>Xóa dự án / Bút phê / Cấp quyền</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge badge-info">Chờ cấp quyền (Chỉ xem)</span></td>
+                    <td>Có</td><td>Không</td><td>Không</td><td>Không</td><td>Không</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-warning">Ban QLDA / Nhà thầu &amp; TVGS</span></td>
+                    <td>Có</td><td>Có</td><td>Không</td><td>Không</td><td>Không</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-success">Kế toán / Tài chính phường</span></td>
+                    <td>Có</td><td>Không</td><td>Có</td><td>Không</td><td>Không</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-info">Chuyên viên ĐTC / ĐC-XD</span></td>
+                    <td>Có</td><td>Có</td><td>Không</td><td>Có</td><td>Không</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-danger">Chủ tịch UBND phường</span></td>
+                    <td>Có</td><td>Có</td><td>Có</td><td>Có</td><td>Có (toàn quyền)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
       </main>
