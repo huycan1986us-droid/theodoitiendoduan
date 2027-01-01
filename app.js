@@ -55,8 +55,33 @@
     }
   }
 
+  let fbSaveTimer = null;
   function saveState() {
     saveLocalOnly();
+    if (window.firebaseBackend && window.firebaseBackend.getCurrentUser()) {
+      clearTimeout(fbSaveTimer);
+      syncState.status = 'syncing';
+      updateSyncUI();
+      fbSaveTimer = setTimeout(async () => {
+        try {
+          await window.firebaseBackend.saveAllProjects(state.projects);
+          syncState.status = 'synced';
+          syncState.lastSyncLabel = fmtTimeShort(new Date());
+          syncState.lastError = '';
+          updateSyncUI();
+        } catch (err) {
+          syncState.status = 'error';
+          syncState.lastError = 'Không đủ quyền hoặc lỗi lưu dữ liệu.';
+          updateSyncUI();
+          showToast('Không thể lưu dữ liệu (vui lòng kiểm tra quyền tài khoản).', 'warning');
+        }
+      }, 350);
+      return;
+    }
+    if (authState.authRequiredByServer && !authState.token) {
+      openLoginModal('Vui lòng đăng nhập với Google để lưu thay đổi.');
+      return;
+    }
     scheduleCloudPush();
   }
 
@@ -2491,7 +2516,7 @@
       setTimeout(applyPendingRemoteIfAny, 250);
     });
 
-    // Login / Logout modal listeners
+    // Google Sign-In / Logout modal listeners
     const loginBackdrop = document.getElementById('loginModalBackdrop');
     const closeLogin = () => { if (loginBackdrop) loginBackdrop.hidden = true; };
     document.getElementById('btnOpenLoginModal')?.addEventListener('click', () => openLoginModal(''));
@@ -2500,70 +2525,103 @@
     loginBackdrop?.addEventListener('click', (e) => {
       if (e.target === loginBackdrop) closeLogin();
     });
-    document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pin = (document.getElementById('loginPinInput')?.value || '').trim();
+    document.getElementById('btnSubmitLogin')?.addEventListener('click', async () => {
       const errEl = document.getElementById('loginErrorMsg');
-      const submitBtn = document.getElementById('btnSubmitLogin');
-      if (!syncState.url) {
+      const wrap = document.getElementById('loginFallbackLinkWrap');
+      const link = document.getElementById('loginFallbackLink');
+      const btn = document.getElementById('btnSubmitLogin');
+      if (errEl) errEl.hidden = true;
+      if (wrap) wrap.hidden = true;
+      if (!window.firebaseBackend) {
         if (errEl) {
-          errEl.textContent = 'Chưa cấu hình link Google Apps Script (/exec).';
+          errEl.textContent = 'Đang khởi tạo dịch vụ đăng nhập, vui lòng thử lại sau giây lát.';
           errEl.hidden = false;
         }
         return;
       }
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Đang xác thực...';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Đang mở đăng nhập...';
       }
       try {
-        const resp = await fetch(syncState.url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'login', pin })
-        });
-        const res = await resp.json();
-        if (!res || res.ok === false || !res.token) {
-          if (errEl) {
-            errEl.textContent = res?.error || 'Apps Script hiện tại chưa bật đăng nhập mã PIN. Hãy cập nhật Code.gs theo file SETUP_AUTH.md.';
-            errEl.hidden = false;
-          }
-          return;
+        const user = await window.firebaseBackend.signInGoogle();
+        if (user) {
+          closeLogin();
+          showToast(`Đã đăng nhập: ${user.displayName || user.email}`);
         }
-        authState.authRequiredByServer = true;
-        saveAuthSession(res);
-        updateAuthUI();
-        closeLogin();
-        showToast(`Đã đăng nhập: ${authState.name || authState.role}`);
-        pullFromCloud(true);
       } catch (err) {
         if (errEl) {
-          errEl.textContent = 'Lỗi kết nối khi đăng nhập: ' + (err.message || err);
+          errEl.textContent = err?.code === 'auth/unauthorized-domain'
+            ? 'Tên miền này chưa được cấp phép đăng nhập. Vui lòng chờ khoảng 60 giây rồi tải lại trang.'
+            : 'Chưa thể mở cửa sổ đăng nhập Google (' + (err?.code || err?.message || 'lỗi không xác định') + ').';
           errEl.hidden = false;
         }
+        if (err?.standaloneUrl && wrap && link) {
+          link.href = err.standaloneUrl;
+          wrap.hidden = false;
+        }
       } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Đăng nhập';
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Đăng nhập với Google';
         }
       }
     });
     document.getElementById('btnAuthLogout')?.addEventListener('click', async () => {
-      const tok = authState.token;
       clearAuthSession();
       updateAuthUI();
-      showToast('Đã đăng xuất', 'info');
-      if (syncState.url && tok) {
+      if (window.firebaseBackend) {
         try {
-          await fetch(syncState.url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'logout', token: tok })
-          });
+          await window.firebaseBackend.signOutGoogle();
         } catch (e) {}
       }
+      showToast('Đã đăng xuất', 'info');
     });
 
+  }
+
+  function setupFirebaseBridge() {
+    if (!window.firebaseBackend) return;
+    window.firebaseBackend.setCallbacks({
+      onAuth: (user, profile) => {
+        if (!user) {
+          clearAuthSession();
+          updateAuthUI();
+          renderAll();
+          return;
+        }
+        clearInterval(syncState.pollTimer);
+        authState.authRequiredByServer = true;
+        authState.token = user.uid;
+        authState.role = profile?.role || 'nhathau';
+        authState.name = profile?.displayName || user.displayName || user.email || 'Cán bộ';
+        if (ROLES[authState.role]) state.currentRole = authState.role;
+        syncState.url = 'cloud';
+        syncState.status = 'synced';
+        syncState.lastSyncLabel = fmtTimeShort(new Date());
+        updateAuthUI();
+        updateSyncUI();
+        renderAll();
+      },
+      onData: (projects) => {
+        if (Array.isArray(projects) && projects.length > 0) {
+          state.projects = projects.map(normalizeProjectSteps);
+          saveLocalOnly();
+          syncState.status = 'synced';
+          syncState.lastSyncLabel = fmtTimeShort(new Date());
+          updateSyncUI();
+          renderAll();
+        }
+      },
+      onError: () => {
+        syncState.status = 'error';
+        syncState.lastError = 'Không đủ quyền truy cập dữ liệu.';
+        updateSyncUI();
+      }
+    });
+    window.firebaseBackend.init().catch((err) => {
+      console.warn('Chưa khởi tạo được kết nối Cloud:', err);
+    });
   }
 
   // INIT
@@ -2574,6 +2632,17 @@
   document.getElementById('viewModeTable')?.classList.toggle('active', state.viewMode === 'table');
   document.getElementById('viewModeCards')?.classList.toggle('active', state.viewMode === 'cards');
   renderAll();
-  startCloudSyncLoop();
+  // Defer Firebase bridge init so module script has evaluated
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      setupFirebaseBridge();
+      if (!window.firebaseBackend) startCloudSyncLoop();
+    });
+  } else {
+    setTimeout(() => {
+      setupFirebaseBridge();
+      if (!window.firebaseBackend) startCloudSyncLoop();
+    }, 0);
+  }
 })();
 

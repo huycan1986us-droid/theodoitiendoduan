@@ -23,6 +23,11 @@ window.APP_CONFIG = {
 };
 
 window.ROLES = {
+  viewer: {
+    id: 'viewer',
+    label: 'Chờ cấp quyền (Chỉ xem)',
+    hint: 'Tài khoản mới đăng nhập: chỉ xem dữ liệu cho đến khi Chủ tịch cấp quyền thao tác.'
+  },
   chutich: {
     id: 'chutich',
     label: 'Chủ tịch UBND phường',

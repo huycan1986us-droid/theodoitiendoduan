@@ -157,7 +157,7 @@
               <option value="nhathau">Ban QLDA / Nhà thầu & TVGS</option>
             </select>
             <div class="role-hint" id="roleHint">Toàn quyền điều hành, bút phê chỉ đạo & duyệt dự án.</div>
-            <button type="button" class="btn-auth-action" id="btnOpenLoginModal" style="margin-top:7px">🔐 Đăng nhập (Mã PIN)</button>
+            <button type="button" class="btn-auth-action" id="btnOpenLoginModal" style="margin-top:7px">Đăng nhập với Google</button>
           </div>
         </div>
         <button class="btn-reset-demo" id="btnResetDemo" title="Khôi phục đúng danh mục 2_Danh_muc_2027 (5 mục / 29 tỷ)">
@@ -621,27 +621,26 @@
     </div>
   </div>
 
-  <!-- LOGIN MODAL (PIN AUTHENTICATION) -->
+  <!-- LOGIN MODAL (GOOGLE SIGN-IN) -->
   <div class="modal-backdrop" id="loginModalBackdrop" hidden>
-    <div class="modal-dialog modal-sm" style="width: min(400px, 100%);" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-dialog modal-sm" style="width: min(420px, 100%);" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
       <div class="modal-header">
         <div>
           <h2 id="loginModalTitle">Đăng nhập hệ thống</h2>
-          <p class="modal-sub">Nhập mã PIN do quản trị viên cấp để xác thực & phân quyền</p>
+          <p class="modal-sub">Đăng nhập bằng tài khoản Google để đồng bộ & phân quyền công việc</p>
         </div>
         <button class="icon-close-btn" id="btnCloseLoginModal" aria-label="Đóng">✕</button>
       </div>
-      <form id="loginForm" class="modal-form">
-        <div class="form-group">
-          <label for="loginPinInput">Mã PIN đăng nhập <span class="req">*</span></label>
-          <input type="password" id="loginPinInput" inputmode="numeric" autocomplete="one-time-code" required minlength="4" placeholder="Nhập mã PIN (vd: 6 chữ số)" />
-        </div>
+      <div class="modal-form">
         <div id="loginErrorMsg" class="login-error-msg" hidden></div>
+        <div id="loginFallbackLinkWrap" style="margin-top:8px" hidden>
+          <a id="loginFallbackLink" class="btn btn-outline" style="width:100%;justify-content:center;text-decoration:none" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>
+        </div>
         <div class="modal-footer" style="padding-bottom:0;margin-top:12px">
           <button type="button" class="btn btn-ghost" id="btnCancelLogin">Đóng</button>
-          <button type="submit" class="btn btn-primary" id="btnSubmitLogin">Đăng nhập</button>
+          <button type="button" class="btn btn-primary" id="btnSubmitLogin">Đăng nhập với Google</button>
         </div>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -652,6 +651,7 @@
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="./data.js"></script>
+  <script type="module" src="./firebase-client.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

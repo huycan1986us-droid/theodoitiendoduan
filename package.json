@@ -1,0 +1,12 @@
+{
+  "name": "theodoitiendoduan",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hệ thống Theo dõi Dự án & Giải ngân Đầu tư công — UBND Phường Quy Nhơn Đông",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
