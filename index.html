@@ -142,14 +142,23 @@
 
       <div class="sidebar-footer">
         <div class="role-card">
-          <label for="roleSelect" class="role-label">VAI TRÒ ĐANG THAO TÁC</label>
-          <select id="roleSelect" class="role-select">
-            <option value="chutich">Chủ tịch UBND phường</option>
-            <option value="chuyenvien">Chuyên viên ĐTC / ĐC-XD</option>
-            <option value="ketoan">Kế toán / Tài chính phường</option>
-            <option value="nhathau">Ban QLDA / Nhà thầu & TVGS</option>
-          </select>
-          <div class="role-hint" id="roleHint">Toàn quyền điều hành, bút phê chỉ đạo & duyệt dự án.</div>
+          <div id="authSessionBox" class="auth-session-box" hidden>
+            <div class="role-label">ĐÃ XÁC THỰC (SERVER)</div>
+            <div id="authUserName" class="auth-user-name">—</div>
+            <div id="authUserRole" class="auth-user-role">—</div>
+            <button type="button" class="btn-auth-action" id="btnAuthLogout">Đăng xuất</button>
+          </div>
+          <div id="legacyRoleBox">
+            <label for="roleSelect" class="role-label">VAI TRÒ ĐANG THAO TÁC</label>
+            <select id="roleSelect" class="role-select">
+              <option value="chutich">Chủ tịch UBND phường</option>
+              <option value="chuyenvien">Chuyên viên ĐTC / ĐC-XD</option>
+              <option value="ketoan">Kế toán / Tài chính phường</option>
+              <option value="nhathau">Ban QLDA / Nhà thầu & TVGS</option>
+            </select>
+            <div class="role-hint" id="roleHint">Toàn quyền điều hành, bút phê chỉ đạo & duyệt dự án.</div>
+            <button type="button" class="btn-auth-action" id="btnOpenLoginModal" style="margin-top:7px">🔐 Đăng nhập (Mã PIN)</button>
+          </div>
         </div>
         <button class="btn-reset-demo" id="btnResetDemo" title="Khôi phục đúng danh mục 2_Danh_muc_2027 (5 mục / 29 tỷ)">
           Khôi phục danh mục chuẩn 2027
@@ -609,6 +618,30 @@
           <strong>Lưu ý an toàn khi dùng chung:</strong> Mục <em>Vai trò đang thao tác</em> ở thanh bên chỉ phục vụ phân luồng hiển thị, không thay thế đăng nhập. Khi triển khai chính thức, nên kiểm tra mã bí mật / tài khoản ở phía Google Apps Script để tránh ghi đè dữ liệu ngoài ý muốn.
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL (PIN AUTHENTICATION) -->
+  <div class="modal-backdrop" id="loginModalBackdrop" hidden>
+    <div class="modal-dialog modal-sm" style="width: min(400px, 100%);" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="loginModalTitle">Đăng nhập hệ thống</h2>
+          <p class="modal-sub">Nhập mã PIN do quản trị viên cấp để xác thực & phân quyền</p>
+        </div>
+        <button class="icon-close-btn" id="btnCloseLoginModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <div class="form-group">
+          <label for="loginPinInput">Mã PIN đăng nhập <span class="req">*</span></label>
+          <input type="password" id="loginPinInput" inputmode="numeric" autocomplete="one-time-code" required minlength="4" placeholder="Nhập mã PIN (vd: 6 chữ số)" />
+        </div>
+        <div id="loginErrorMsg" class="login-error-msg" hidden></div>
+        <div class="modal-footer" style="padding-bottom:0;margin-top:12px">
+          <button type="button" class="btn btn-ghost" id="btnCancelLogin">Đóng</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitLogin">Đăng nhập</button>
+        </div>
+      </form>
     </div>
   </div>
 

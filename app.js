@@ -61,6 +61,120 @@
   }
 
   // =======================================================================
+  // SERVER AUTHENTICATION & RBAC (GOOGLE APPS SCRIPT CODE.GS)
+  // =======================================================================
+  const AUTH_STORAGE_KEY = 'qnd_auth_session_v1';
+  const authState = {
+    token: '',
+    role: '',
+    name: '',
+    expiresAt: '',
+    authRequiredByServer: false
+  };
+
+  function loadAuthSession() {
+    try {
+      const raw = sessionStorage.getItem(AUTH_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.token && (!parsed.expiresAt || Date.parse(parsed.expiresAt) > Date.now())) {
+        authState.token = parsed.token;
+        authState.role = parsed.role || '';
+        authState.name = parsed.name || '';
+        authState.expiresAt = parsed.expiresAt || '';
+        if (authState.role && ROLES[authState.role]) {
+          state.currentRole = authState.role;
+        }
+      } else {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function saveAuthSession(sess) {
+    authState.token = sess.token || '';
+    authState.role = sess.role || '';
+    authState.name = sess.name || '';
+    authState.expiresAt = sess.expiresAt || '';
+    if (authState.role && ROLES[authState.role]) {
+      state.currentRole = authState.role;
+    }
+    try {
+      sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({
+        token: authState.token,
+        role: authState.role,
+        name: authState.name,
+        expiresAt: authState.expiresAt
+      }));
+    } catch (e) {}
+  }
+
+  function clearAuthSession() {
+    authState.token = '';
+    authState.role = '';
+    authState.name = '';
+    authState.expiresAt = '';
+    try {
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (e) {}
+  }
+
+  function isServerAuthEnforced() {
+    return Boolean(authState.token || authState.authRequiredByServer);
+  }
+
+  function canDo(perm) {
+    if (!isServerAuthEnforced()) return true; // Legacy mode before deploying new Code.gs
+    if (!authState.token) return false;
+    const r = authState.role;
+    if (r === 'chutich') return true;
+    if (perm === 'addProject' || perm === 'editSteps') return r === 'chuyenvien';
+    if (perm === 'editDisbursement') return r === 'ketoan';
+    if (perm === 'reportIssue' || perm === 'editConstruction') return r === 'chuyenvien' || r === 'nhathau';
+    return false;
+  }
+
+  function updateAuthUI() {
+    const authBox = document.getElementById('authSessionBox');
+    const legacyBox = document.getElementById('legacyRoleBox');
+    const nameEl = document.getElementById('authUserName');
+    const roleEl = document.getElementById('authUserRole');
+    const isLoggedIn = Boolean(authState.token && authState.role);
+
+    if (authBox && legacyBox) {
+      authBox.hidden = !isLoggedIn;
+      legacyBox.hidden = isLoggedIn;
+      if (isLoggedIn) {
+        if (nameEl) nameEl.textContent = authState.name || ROLES[authState.role]?.label || authState.role;
+        if (roleEl) roleEl.textContent = `Quyền: ${ROLES[authState.role]?.label || authState.role}`;
+      }
+    }
+
+    const addBtn = document.getElementById('btnAddProject');
+    if (addBtn) addBtn.hidden = !canDo('addProject');
+    const resetBtn = document.getElementById('btnResetDemo');
+    if (resetBtn) resetBtn.hidden = !canDo('resetCatalog');
+    const delBtn = document.getElementById('btnDeleteProject');
+    if (delBtn) delBtn.hidden = !canDo('deleteProject');
+    const qdBtn = document.getElementById('btnQuickDisburse');
+    if (qdBtn) qdBtn.hidden = !canDo('editDisbursement');
+  }
+
+  function openLoginModal(errText = '') {
+    const bd = document.getElementById('loginModalBackdrop');
+    const errEl = document.getElementById('loginErrorMsg');
+    const inp = document.getElementById('loginPinInput');
+    if (!bd) return;
+    if (errEl) {
+      errEl.textContent = errText;
+      errEl.hidden = !errText;
+    }
+    if (inp) inp.value = '';
+    bd.hidden = false;
+    setTimeout(() => inp && inp.focus(), 50);
+  }
+
+  // =======================================================================
   // CLOUD AUTO-SYNC (GOOGLE SHEETS + APPS SCRIPT)
   // =======================================================================
   const syncState = {
@@ -168,10 +282,30 @@
     }
     try {
       const sep = syncState.url.includes('?') ? '&' : '?';
-      const resp = await fetch(`${syncState.url}${sep}t=${Date.now()}`, { method: 'GET' });
+      const tokParam = authState.token ? `&token=${encodeURIComponent(authState.token)}` : '';
+      const resp = await fetch(`${syncState.url}${sep}t=${Date.now()}${tokParam}`, { method: 'GET' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const res = await resp.json();
+      if (res && res.authRequired && res.ok === false) {
+        authState.authRequiredByServer = true;
+        clearAuthSession();
+        updateAuthUI();
+        syncState.status = 'error';
+        syncState.lastError = res.error || 'Cần đăng nhập mã PIN';
+        if (isInitial) openLoginModal(res.error || '');
+        return;
+      }
       if (!res || res.ok === false) throw new Error(res?.error || 'Phản hồi không hợp lệ');
+
+      if (res.authRequired) {
+        authState.authRequiredByServer = true;
+        if (res.role && ROLES[res.role]) {
+          authState.role = res.role;
+          authState.name = res.name || authState.name;
+          state.currentRole = res.role;
+        }
+        updateAuthUI();
+      }
 
       if (res.data === null || !Array.isArray(res.data) || (isInitial && res.data.length === 0 && state.projects.length > 0)) {
         // Google Sheet còn trống (hoặc mảng rỗng []) trong khi bản mới đã nạp sẵn danh mục 2027 → tự động đẩy lên làm bản gốc
@@ -210,6 +344,10 @@
 
   async function pushToCloudNow(silent = false) {
     if (!syncState.url) return;
+    if (authState.authRequiredByServer && !authState.token) {
+      openLoginModal('Vui lòng đăng nhập mã PIN để lưu thay đổi lên hệ thống.');
+      return;
+    }
     syncState.isPushing = true;
     syncState.status = 'syncing';
     updateSyncUI();
@@ -217,10 +355,31 @@
       const resp = await fetch(syncState.url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ data: state.projects })
+        body: JSON.stringify({
+          action: 'save',
+          token: authState.token || '',
+          data: state.projects
+        })
       });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const res = await resp.json();
+      if (res && res.authRequired && res.ok === false) {
+        authState.authRequiredByServer = true;
+        clearAuthSession();
+        updateAuthUI();
+        syncState.status = 'error';
+        syncState.lastError = res.error || 'Phiên đăng nhập đã hết hạn';
+        openLoginModal(res.error || 'Phiên đăng nhập đã hết hạn.');
+        return;
+      }
+      if (res && res.forbidden) {
+        syncState.status = 'error';
+        syncState.lastError = res.error || 'Không đủ quyền thực hiện thao tác này';
+        showToast(syncState.lastError, 'warning');
+        syncState.isPushing = false;
+        pullFromCloud(false);
+        return;
+      }
       if (!res || res.ok === false) throw new Error(res?.error || 'Lưu thất bại');
 
       if (res.updatedAt) syncState.lastUpdatedAt = res.updatedAt;
@@ -2332,11 +2491,86 @@
       setTimeout(applyPendingRemoteIfAny, 250);
     });
 
+    // Login / Logout modal listeners
+    const loginBackdrop = document.getElementById('loginModalBackdrop');
+    const closeLogin = () => { if (loginBackdrop) loginBackdrop.hidden = true; };
+    document.getElementById('btnOpenLoginModal')?.addEventListener('click', () => openLoginModal(''));
+    document.getElementById('btnCloseLoginModal')?.addEventListener('click', closeLogin);
+    document.getElementById('btnCancelLogin')?.addEventListener('click', closeLogin);
+    loginBackdrop?.addEventListener('click', (e) => {
+      if (e.target === loginBackdrop) closeLogin();
+    });
+    document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = (document.getElementById('loginPinInput')?.value || '').trim();
+      const errEl = document.getElementById('loginErrorMsg');
+      const submitBtn = document.getElementById('btnSubmitLogin');
+      if (!syncState.url) {
+        if (errEl) {
+          errEl.textContent = 'Chưa cấu hình link Google Apps Script (/exec).';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang xác thực...';
+      }
+      try {
+        const resp = await fetch(syncState.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'login', pin })
+        });
+        const res = await resp.json();
+        if (!res || res.ok === false || !res.token) {
+          if (errEl) {
+            errEl.textContent = res?.error || 'Apps Script hiện tại chưa bật đăng nhập mã PIN. Hãy cập nhật Code.gs theo file SETUP_AUTH.md.';
+            errEl.hidden = false;
+          }
+          return;
+        }
+        authState.authRequiredByServer = true;
+        saveAuthSession(res);
+        updateAuthUI();
+        closeLogin();
+        showToast(`Đã đăng nhập: ${authState.name || authState.role}`);
+        pullFromCloud(true);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = 'Lỗi kết nối khi đăng nhập: ' + (err.message || err);
+          errEl.hidden = false;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Đăng nhập';
+        }
+      }
+    });
+    document.getElementById('btnAuthLogout')?.addEventListener('click', async () => {
+      const tok = authState.token;
+      clearAuthSession();
+      updateAuthUI();
+      showToast('Đã đăng xuất', 'info');
+      if (syncState.url && tok) {
+        try {
+          await fetch(syncState.url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'logout', token: tok })
+          });
+        } catch (e) {}
+      }
+    });
+
   }
 
   // INIT
   loadState();
+  loadAuthSession();
   bindEvents();
+  updateAuthUI();
   document.getElementById('viewModeTable')?.classList.toggle('active', state.viewMode === 'table');
   document.getElementById('viewModeCards')?.classList.toggle('active', state.viewMode === 'cards');
   renderAll();
