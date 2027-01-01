@@ -249,40 +249,43 @@
     const modalTime = document.getElementById('syncModalLastTime');
     const shareSec = document.getElementById('shareLinkSection');
     const shareOut = document.getElementById('shareLinkOutput');
+    const modalLoginBtn = document.getElementById('btnSyncModalLogin');
     if (!pill || !txt) return;
 
-    pill.classList.remove('synced', 'syncing', 'error');
-    if (!syncState.url) {
-      txt.textContent = 'Chưa bật đồng bộ';
-      if (modalLbl) modalLbl.textContent = 'Chưa kết nối Google Sheets (đang lưu cục bộ trên máy này)';
-      if (modalTime) modalTime.textContent = '';
-      if (shareSec) shareSec.style.display = 'none';
-      return;
-    }
-
+    const isCloudSignedIn = Boolean(window.firebaseBackend && window.firebaseBackend.getCurrentUser && window.firebaseBackend.getCurrentUser());
     if (shareSec && shareOut) {
       shareSec.style.display = 'block';
       const base = window.location.origin && window.location.origin !== 'null'
         ? window.location.origin + window.location.pathname
         : window.location.href.split('?')[0];
-      shareOut.value = (syncState.url === (APP_CONFIG.defaultSyncUrl || '').trim()) ? base : `${base}?sync=${encodeURIComponent(syncState.url)}`;
+      shareOut.value = base;
+    }
+    if (modalLoginBtn) modalLoginBtn.hidden = isCloudSignedIn;
+
+    pill.classList.remove('synced', 'syncing', 'error');
+    if (!isCloudSignedIn && !syncState.url) {
+      txt.textContent = 'Chưa đăng nhập';
+      if (modalLbl) modalLbl.textContent = 'Chưa đăng nhập — vui lòng đăng nhập để đồng bộ dữ liệu';
+      if (modalTime) modalTime.textContent = '';
+      return;
     }
 
     if (syncState.status === 'syncing') {
       pill.classList.add('syncing');
       txt.textContent = 'Đang đồng bộ...';
-      if (modalLbl) modalLbl.textContent = 'Đang đồng bộ với Google Sheets...';
+      if (modalLbl) modalLbl.textContent = 'Đang đồng bộ dữ liệu...';
     } else if (syncState.status === 'synced') {
       pill.classList.add('synced');
-      txt.textContent = syncState.lastSyncLabel ? `Đã đồng bộ (${syncState.lastSyncLabel})` : 'Đã đồng bộ Cloud';
-      if (modalLbl) modalLbl.textContent = 'Đã kết nối & tự động đồng bộ mỗi 15 giây';
+      txt.textContent = syncState.lastSyncLabel ? `Đã đồng bộ (${syncState.lastSyncLabel})` : 'Đã đồng bộ';
+      if (modalLbl) modalLbl.textContent = 'Đã kết nối & tự động đồng bộ thời gian thực';
       if (modalTime) modalTime.textContent = syncState.lastSyncLabel ? `Lần đồng bộ gần nhất: ${syncState.lastSyncLabel}` : '';
     } else if (syncState.status === 'error') {
       pill.classList.add('error');
       txt.textContent = 'Lỗi đồng bộ';
-      if (modalLbl) modalLbl.textContent = 'Lỗi kết nối: ' + (syncState.lastError || 'Không thể liên hệ Google Apps Script');
+      if (modalLbl) modalLbl.textContent = 'Lỗi đồng bộ: ' + (syncState.lastError || 'Không thể kết nối máy chủ');
     } else {
-      txt.textContent = 'Sẵn sàng đồng bộ';
+      txt.textContent = isCloudSignedIn ? 'Sẵn sàng đồng bộ' : 'Chưa đăng nhập';
+      if (modalLbl) modalLbl.textContent = isCloudSignedIn ? 'Sẵn sàng đồng bộ thời gian thực' : 'Chưa đăng nhập — vui lòng đăng nhập để đồng bộ dữ liệu';
     }
   }
 
@@ -2585,68 +2588,30 @@
     });
 
 
-    // Cloud Sync Modal & Listeners
+    // Sync Status Modal & Listeners
     const syncBackdrop = document.getElementById('syncModalBackdrop');
+    const closeSyncModal = () => { if (syncBackdrop) syncBackdrop.hidden = true; };
     const openSyncModal = () => {
-      document.getElementById('syncUrlInput').value = syncState.url || '';
       updateSyncUI();
-      syncBackdrop.hidden = false;
+      if (syncBackdrop) syncBackdrop.hidden = false;
     };
-    document.getElementById('btnSyncStatus').addEventListener('click', openSyncModal);
-    document.getElementById('btnCloseSyncModal').addEventListener('click', () => (syncBackdrop.hidden = true));
-    syncBackdrop.addEventListener('click', (e) => {
-      if (e.target === syncBackdrop) syncBackdrop.hidden = true;
+    document.getElementById('btnSyncStatus')?.addEventListener('click', openSyncModal);
+    document.getElementById('btnCloseSyncModal')?.addEventListener('click', closeSyncModal);
+    document.getElementById('btnCloseSyncModalFooter')?.addEventListener('click', closeSyncModal);
+    document.getElementById('btnSyncModalLogin')?.addEventListener('click', () => {
+      closeSyncModal();
+      openLoginModal('');
+    });
+    syncBackdrop?.addEventListener('click', (e) => {
+      if (e.target === syncBackdrop) closeSyncModal();
     });
 
-    document.getElementById('syncConfigForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = document.getElementById('syncUrlInput').value.trim();
-      if (!val || !val.startsWith('https://script.google.com/')) {
-        showToast('Vui lòng nhập đúng link Web App Google Apps Script (bắt đầu bằng https://script.google.com/)', 'warning');
-        return;
-      }
-      localStorage.setItem(APP_CONFIG.syncUrlStorageKey, val);
-      syncState.url = val;
-      syncState.lastUpdatedAt = '';
-      startCloudSyncLoop();
-      showToast('Đã lưu link đồng bộ — đang kết nối Google Sheets...', 'info');
-    });
-
-    document.getElementById('btnManualSyncNow').addEventListener('click', () => {
-      if (!syncState.url) {
-        showToast('Chưa có đường link đồng bộ', 'warning');
-        return;
-      }
-      pullFromCloud(true);
-    });
-
-    document.getElementById('btnForcePushCloud').addEventListener('click', () => {
-      if (!syncState.url) {
-        showToast('Chưa có đường link đồng bộ', 'warning');
-        return;
-      }
-      if (!confirm('Đẩy toàn bộ dữ liệu hiện tại trên máy bạn lên Google Sheets (ghi đè bản trên Sheets)?')) return;
-      pushToCloudNow(false);
-    });
-
-    document.getElementById('btnDisconnectSync').addEventListener('click', () => {
-      localStorage.removeItem(APP_CONFIG.syncUrlStorageKey);
-      clearInterval(syncState.pollTimer);
-      clearTimeout(syncState.pushTimer);
-      syncState.url = '';
-      syncState.status = 'offline';
-      syncState.lastUpdatedAt = '';
-      document.getElementById('syncUrlInput').value = '';
-      updateSyncUI();
-      showToast('Đã ngắt đồng bộ Cloud (quay về lưu cục bộ)', 'info');
-    });
-
-    document.getElementById('btnCopyShareLink').addEventListener('click', async () => {
+    document.getElementById('btnCopyShareLink')?.addEventListener('click', async () => {
       const inp = document.getElementById('shareLinkOutput');
-      if (!inp.value) return;
+      if (!inp || !inp.value) return;
       try {
         await navigator.clipboard.writeText(inp.value);
-        showToast('Đã sao chép link chia sẻ kèm cấu hình đồng bộ');
+        showToast('Đã sao chép link chia sẻ');
       } catch (e) {
         inp.select();
         document.execCommand('copy');

@@ -184,9 +184,9 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button class="sync-pill" id="btnSyncStatus" title="Cài đặt đồng bộ nhiều người dùng qua Google Sheets">
+          <button class="sync-pill" id="btnSyncStatus" title="Xem trạng thái đồng bộ dữ liệu">
             <span class="sync-dot"></span>
-            <span id="syncStatusText">Chưa bật đồng bộ</span>
+            <span id="syncStatusText">Chưa đăng nhập</span>
           </button>
 
           <div class="search-box">
@@ -639,38 +639,25 @@
   </div>
 
   
-  <!-- CLOUD SYNC SETTINGS MODAL -->
+  <!-- SYNC STATUS MODAL -->
   <div class="modal-backdrop" id="syncModalBackdrop" hidden>
-    <div class="modal-dialog modal-sm" style="width: min(580px, 100%);" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-dialog modal-sm" style="width: min(460px, 100%);" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
       <div class="modal-header">
         <div>
-          <h2 id="syncModalTitle">Đồng bộ nhiều người dùng (Google Sheets)</h2>
-          <p class="modal-sub">Mọi thay đổi được tự động lưu lên Google Sheets và cập nhật sang máy đồng nghiệp mỗi 15 giây</p>
+          <h2 id="syncModalTitle">Trạng thái đồng bộ dữ liệu</h2>
+          <p class="modal-sub">Tự động đồng bộ thời gian thực giữa tất cả cán bộ đã đăng nhập và được cấp quyền</p>
         </div>
         <button class="icon-close-btn" id="btnCloseSyncModal" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-form">
         <div class="sync-info-box">
-          <strong>Trạng thái hiện tại:</strong> <span id="syncModalStatusLabel">Chưa kết nối</span>
-          <div id="syncModalLastTime" style="font-size:11.5px;color:var(--slate-500);margin-top:2px"></div>
+          <strong>Trạng thái hiện tại:</strong> <span id="syncModalStatusLabel">Chưa đăng nhập</span>
+          <div id="syncModalLastTime" style="font-size:11.5px;color:var(--slate-500);margin-top:4px"></div>
         </div>
 
-        <form id="syncConfigForm">
-          <div class="form-group">
-            <label for="syncUrlInput">Đường link Web App Google Apps Script (đuôi <code>/exec</code>)</label>
-            <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div class="sync-actions-row">
-            <button type="submit" class="btn btn-primary btn-sm">Lưu & Kết nối ngay</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnManualSyncNow">Đồng bộ ngay</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnForcePushCloud" title="Đẩy toàn bộ dữ liệu trên máy bạn lên Google Sheets">Đẩy dữ liệu lên Sheets</button>
-            <button type="button" class="btn btn-danger-outline btn-sm" id="btnDisconnectSync">Ngắt đồng bộ</button>
-          </div>
-        </form>
-
-        <div id="shareLinkSection" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--slate-200);display:none">
+        <div id="shareLinkSection" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--slate-200)">
           <div class="form-group" style="margin-bottom:0">
-            <label for="shareLinkOutput">Link chia sẻ cho đồng nghiệp (tự động kết nối đồng bộ khi mở)</label>
+            <label for="shareLinkOutput">Link chia sẻ cho đồng nghiệp</label>
             <div class="share-link-box">
               <input type="text" id="shareLinkOutput" readonly />
               <button type="button" class="btn btn-success btn-sm" id="btnCopyShareLink">Sao chép link</button>
@@ -678,16 +665,13 @@
           </div>
         </div>
 
-        <div class="sync-info-box" style="margin-top:16px;margin-bottom:0">
-          <strong>Cách thiết lập nhanh (chỉ làm 1 lần):</strong>
-          <ol>
-            <li>Tạo Google Sheets → <strong>Tiện ích mở rộng</strong> → <strong>Apps Script</strong>, dán mã đồng bộ và lưu lại.</li>
-            <li>Chọn <strong>Triển khai</strong> → <strong>Tùy chọn triển khai mới</strong> → <strong>Ứng dụng web</strong> (Thực thi: <em>Tôi</em>; Quyền truy cập: <em>Bất kỳ ai</em>).</li>
-            <li>Dán link <code>/exec</code> vào ô trên → bấm <strong>Lưu & Kết nối ngay</strong>, sau đó copy <strong>Link chia sẻ</strong> gửi mọi người.</li>
-          </ol>
+        <div class="sync-info-box" style="margin-top:14px;margin-bottom:0;background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a">
+          <strong>Lưu ý phân quyền:</strong> Tài khoản mới đăng nhập bằng Google sẽ ở chế độ <em>Chờ cấp quyền (Chỉ xem)</em> cho đến khi Chủ tịch UBND phường cấp vai trò phù hợp trong mục <em>Thành viên &amp; Phân quyền</em>.
         </div>
-        <div class="sync-info-box" style="margin-top:10px;margin-bottom:0;background:#fffbeb;border-color:#fde68a;color:#92400e">
-          <strong>Lưu ý an toàn khi dùng chung:</strong> Mục <em>Vai trò đang thao tác</em> ở thanh bên chỉ phục vụ phân luồng hiển thị, không thay thế đăng nhập. Khi triển khai chính thức, nên kiểm tra mã bí mật / tài khoản ở phía Google Apps Script để tránh ghi đè dữ liệu ngoài ý muốn.
+
+        <div class="modal-footer" style="padding-bottom:0;margin-top:14px">
+          <button type="button" class="btn btn-ghost" id="btnCloseSyncModalFooter">Đóng</button>
+          <button type="button" class="btn btn-primary" id="btnSyncModalLogin">Đăng nhập với Google</button>
         </div>
       </div>
     </div>
